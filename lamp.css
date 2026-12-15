@@ -1,0 +1,184 @@
+/* The night sky fades behind the page, so the live switch and 3D objects
+   keep responding throughout the change in illumination. */
+:root { --lamp-power: 0; --lamp-aim: 0; background: var(--paper); }
+:root[data-theme="dark"] { --lamp-power: 1; }
+body { z-index: 0; }
+body, p, dt, dd, .affiliation { transition: color .3s; }
+.signature img { transition: filter .28s; }
+body::before, .lighting, .lighting::before, .lighting::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+}
+body::before {
+  z-index: -2;
+  background: url("assets/grain.png"), url("assets/dusk.png") center / 100% 100% no-repeat, #0e1521;
+  opacity: var(--lamp-power);
+}
+
+/* The edge of the viewport cuts across the articulated arm. */
+.lighting {
+  --size: min(17vw, 225px, max(46px, 66svh - 374px));
+  --top: calc(86px - var(--size) * .12);
+  --source: calc(var(--size) * .61) calc(var(--top) + var(--size) * .48);
+  z-index: -1;
+  overflow: clip;
+  user-select: none;
+}
+.desk-lamp {
+  position: absolute;
+  width: var(--size);
+  aspect-ratio: 9 / 8;
+  top: var(--top);
+  left: 0;
+}
+/* Two ray-traced light passes, each a 9 by 5 array of joint angles. */
+.desk-lamp::before, .desk-lamp::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("assets/lamp.webp") no-repeat;
+  background-size: 900% 1000%;
+  background-position: var(--col, 50%) calc(var(--row, 2) * 100% / 9);
+}
+.desk-lamp::after {
+  background-position-y: calc((var(--row, 2) + 5) * 100% / 9);
+  opacity: var(--lamp-power);
+}
+.lighting::before {
+  background:
+    radial-gradient(circle at var(--source), #ffbc612b, transparent min(46vw, 470px)),
+    conic-gradient(from calc(56deg + var(--lamp-aim) * 11deg) at var(--source),
+      transparent, #ffbb6608 26deg, #ffd59429 53deg, #fff0bd35 64deg,
+      #ffd59426 76deg, #ffba6109 102deg, transparent 130deg);
+  mask-image: radial-gradient(ellipse 84vw 109svh at var(--source), #000 2%, #0007 42%, transparent 99%);
+  opacity: var(--lamp-power);
+}
+.lighting::after {
+  background: radial-gradient(circle at var(--source), #fffbdac4, #ffcb754a calc(var(--size)*.22),
+    #ffaf5426 calc(var(--size)*.41), transparent calc(var(--size)*.83));
+  opacity: var(--lamp-power);
+}
+@media (min-width: 1450px) {
+  .lighting { --size: min(16vw, 246px); --top: max(70px, 19svh - 103px); }
+}
+@media (max-width: 680px) {
+  .lighting {
+    --size: min(26vw, 121px, max(43px, 66svh - 444px), max(43px, 65svh - 40vw - 191px));
+    --top: calc(62px - var(--size) * .12);
+  }
+  main:has(#experience:target) {
+    padding-top: max(41px, 50svh - 325px);
+  }
+  main:has(#research:target) { padding-top: max(41px, 50svh - 280px); }
+  main:has(#projects:target) { padding-top: max(42px, 50svh - 135px - 30vw); }
+}
+@media (min-width: 560px) and (max-width: 680px) and (max-height: 520px) {
+  .lighting { --size: 44px; --top: 15px; }
+  .signature { translate: 34px 0; }
+  main:has(#projects:target) { padding-top: 12px; }
+  main:has(#research:target) { padding-top: 24px; }
+  main:has(#experience:target) { padding-top: 16px; }
+}
+@media (min-width: 681px) and (max-height: 520px) {
+  .lighting { --size: min(61px, (100vw - var(--frame)) / 2 - 5px); --top: 32px; }
+}
+
+/* The bevel stays fixed while the O and I ends pivot around the centre. */
+@property --rock { syntax: "<number>"; inherits: true; initial-value: 1; }
+#theme { --rock: 1; border-radius: 25%; }
+#theme[aria-pressed="true"] { --rock: 15; }
+.switch, .switch::before, .switch::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset: 0;
+}
+.switch {
+  --rock: inherit;
+  transition: --rock .34s cubic-bezier(.25, .05, .2, 1.24), filter .24s;
+  filter: drop-shadow(0 2px 2px #1d365745);
+}
+.switch::before, .switch::after {
+  background: url("assets/switch.webp") 0 0 / 1700% 200% no-repeat;
+  background-position-x: calc(round(nearest, clamp(0, var(--rock), 16), 1) * 6.25%);
+}
+.switch::after {
+  background-position-y: 100%;
+  opacity: var(--lamp-power);
+  filter: drop-shadow(-1px calc(-1px - .6px * var(--lamp-aim)) 2.4px rgb(255 180 86 / calc(.6 * var(--lit, 0))));
+}
+@media (hover: hover) and (pointer: fine) {
+  #theme:hover .switch { --rock: 3; filter: drop-shadow(0 3px 3px #23395652) brightness(1.065); }
+  #theme[aria-pressed="true"]:hover .switch { --rock: 13; }
+}
+#theme[aria-pressed]:active .switch { --rock: 8; transition-duration: .095s; }
+
+/* Reflections stay inside the spherical shell and the tilted chess-piece bevel. */
+.games::before, .games::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  aspect-ratio: 1;
+  opacity: var(--lamp-power, 0);
+  mix-blend-mode: screen;
+  transform: rotate(calc(30deg + 12deg * var(--lamp-aim, 0)));
+  mask-image: radial-gradient(ellipse 45% 37% at 10% 50%, #000 40%, transparent);
+}
+.games::before {
+  width: 60%;
+  left: 12.2%;
+  top: 13.3%;
+  background:
+    radial-gradient(ellipse 3% 6% at 21% 50%, #fffdeecf, #ffecb65c 47%, transparent),
+    radial-gradient(ellipse 17% 23% at 21% 50%, #ffc66278, #ffc66227 57%, transparent),
+    radial-gradient(closest-side, transparent 76%, #ffaa4428 87%, #fff0bfaa 91%, transparent 94%);
+}
+.games::after {
+  width: 32%;
+  left: 50.7%;
+  top: 42.5%;
+  background:
+    radial-gradient(ellipse 8% 12% at 8% 50%, #fff7cfb3, #ffcb6338 65%, transparent),
+    radial-gradient(ellipse 43% 38% at 10% 50%, #ffb04e66, transparent 87%),
+    radial-gradient(closest-side, transparent 76%, #ffdc7977 83%, #fff5cecf 87%, transparent 94%);
+}
+
+/* The side facing the lamp picks up a warm reflection. The narrow, bright
+   part follows the polished bevel, leaving text and screenshots clear. */
+.glass, .lens, #theme, #gallery, .gallery-controls button {
+  --flash: rgb(255 231 179 / calc(.97 * var(--lit, 0)));
+  --spill: rgb(255 188 109 / calc(.21 * var(--lit, 0)));
+  --warm-rim: radial-gradient(ellipse 39% 86% at var(--glint, 22%) 0%, var(--flash), transparent);
+  --warm-face: radial-gradient(ellipse 64% 105% at var(--glint, 22%) -25%, var(--spill), transparent);
+}
+.glass:not(.project) { position: relative; }
+.glass:not(.project)::before, .gallery-controls button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: var(--warm-face);
+  box-shadow: inset 1px 1px 1px rgb(255 224 169 / calc(.6 * var(--lit, 0)));
+}
+.glass:not(.project)::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  pointer-events: none;
+  padding: 1.5px;
+  background: var(--warm-rim);
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+.gallery-controls button { position: relative; }
+.gallery-controls button::before { --warm-face: radial-gradient(ellipse at var(--glint, 20%) 0%, var(--spill), transparent 67%); }
+.profile > *, #research article {
+  --caustic: drop-shadow(-.6px calc(-.65px - .55px * var(--lamp-aim)) 1.5px rgb(255 204 127 / var(--lit, 0)))
+    sepia(calc(.35 * var(--lit, 0))) brightness(calc(1 + .24 * var(--lit, 0)));
+}
+[data-theme="dark"] .profile > *::before, [data-theme="dark"] #research img { filter: var(--caustic); }
+[data-theme="dark"] .feather:not(.live) .quill { filter: sepia(calc(.24 * var(--lamp-power))) brightness(1.15); }

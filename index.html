@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hanzhi You · HKUST</title>
+  <meta name="description" content="Hanzhi You is an MPhil student in Computer Science and Engineering at HKUST studying long-term memory, retrieval and privacy in AI agents.">
+  <link rel="icon" href="assets/monogram.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="lamp.css">
+  <script src="site.js"></script>
+  <script src="lamp.js" defer></script>
+  <script src="ink.js" defer></script>
+  <script src="feather.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24">
+      <path d="M5 19 19 5M5 5h14v14"/>
+    </symbol>
+    <symbol id="expand" viewBox="0 0 24 24">
+      <path d="M14 4h6v6m0-6-6.5 6.5M10 20H4v-6m0 6 6.5-6.5"/>
+    </symbol>
+  </svg>
+  <div class="lighting" aria-hidden="true">
+    <div class="desk-lamp"></div>
+  </div>
+  <div class="page">
+    <header>
+      <a class="signature" href="#about" aria-label="Hanzhi You, home">
+        <img src="assets/monogram.svg" alt="" width="53" height="39">
+      </a>
+      <nav aria-label="Sections">
+        <span class="lens" aria-hidden="true"></span>
+        <a href="#about">About</a>
+        <a href="#research">Research</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#hobbies">Hobbies</a>
+      </nav>
+      <button id="theme" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+        <span class="switch" aria-hidden="true"></span>
+      </button>
+    </header>
+
+    <main>
+      <section id="about" class="illustrated" aria-labelledby="name">
+        <h1 id="name">Hanzhi <i>You</i></h1>
+        <button class="sculpture feather" type="button" aria-label="Replay the handwritten signature">
+          <canvas class="ink" aria-hidden="true"></canvas>
+          <canvas class="quill" aria-hidden="true"></canvas>
+        </button>
+        <p class="affiliation" lang="de">Wovon man nicht sprechen kann, darüber muss man schweigen.</p>
+        <div class="profile">
+          <span class="location">Hong Kong</span>
+          <a class="email" href="mailto:hyou@connect.ust.hk">Email</a>
+          <a class="github" href="https://github.com/ThineLord" rel="me">GitHub</a>
+          <a class="twitter" href="https://x.com/Hanzhi_U" rel="me" aria-label="X (Twitter) @Hanzhi_U">@Hanzhi_U</a>
+        </div>
+      </section>
+
+      <section id="research" aria-labelledby="research-title">
+        <h2 id="research-title">Research</h2>
+        <div class="glass">
+          <article>
+            <img src="assets/memory.svg" width="124" height="90" alt="">
+            <div>
+              <h3>What’s Behind Privacy Evaluation in AI Agents?</h3>
+              <p>What can a cloud model infer from the memories an AI agent shares?</p>
+            </div>
+          </article>
+          <article>
+            <img src="assets/retrieval.svg" width="124" height="90" alt="">
+            <div>
+              <h3>Code retrieval for AI agents</h3>
+              <p>How do coding agents find the right place to make a change?</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="projects" aria-labelledby="projects-title">
+        <h2 id="projects-title">Projects</h2>
+        <div class="project-grid">
+          <article class="project-slot">
+            <div class="project glass">
+              <div class="thumbnail">
+                <img src="assets/projects/research-workspace.webp" width="1440" height="1000" decoding="sync" data-view="Workspace"
+                     alt="Auto Research Agent workspace comparing two cache policies with a local model.">
+                <img src="assets/projects/research-analytics.webp" loading="lazy" data-view="Analytics" hidden
+                     alt="Analytics showing the score trend over three research rounds.">
+                <svg aria-hidden="true"><use href="#expand"/></svg>
+              </div>
+              <h3 id="auto-research-agent-title">Auto Research Agent<svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></h3>
+              <p>Run local experiments and compare research drafts.</p>
+            </div>
+            <a class="preview" href="assets/projects/research-workspace.webp" aria-label="Preview Auto Research Agent screenshots"></a>
+            <a class="project-source" href="https://github.com/ThineLord/auto-research-agent" aria-labelledby="auto-research-agent-title"></a>
+          </article>
+          <article class="project-slot">
+            <div class="project glass">
+              <div class="thumbnail">
+                <img class="fit" src="assets/projects/localgpt-gallery.webp" width="1280" height="720" decoding="sync" data-view="Gallery demo"
+                     alt="LocalGPT gallery with six sample landscape illustrations.">
+                <img src="assets/projects/localgpt-chat.webp" loading="lazy" data-view="Chat demo" hidden
+                     alt="LocalGPT chat with a sample weekend plan and a sidebar of projects.">
+                <svg aria-hidden="true"><use href="#expand"/></svg>
+              </div>
+              <h3 id="localgpt-title">LocalGPT<svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></h3>
+              <p>Chat and generate images with models on your device.</p>
+            </div>
+            <a class="preview" href="assets/projects/localgpt-gallery.webp" aria-label="Preview LocalGPT screenshots"></a>
+            <a class="project-source" href="https://github.com/ThineLord/localgpt" aria-labelledby="localgpt-title"></a>
+          </article>
+          <article class="project-slot">
+            <div class="project glass">
+              <div class="thumbnail">
+                <img src="assets/projects/hanz-loss.webp" width="1440" height="960" decoding="sync" data-view="Validation loss"
+                     alt="Terminal plot of validation loss from a 240-step Hanz-GPT demo on Tiny Shakespeare.">
+                <img src="assets/projects/hanz-log.webp" loading="lazy" data-view="Training log" hidden
+                     alt="Terminal showing the training and validation losses up to step 240.">
+                <svg aria-hidden="true"><use href="#expand"/></svg>
+              </div>
+              <h3 id="hanz-gpt-title">Hanz-GPT<svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></h3>
+              <p>A nanoGPT fork for training on Apple silicon.</p>
+            </div>
+            <a class="preview" href="assets/projects/hanz-loss.webp" aria-label="Preview Hanz-GPT screenshots"></a>
+            <a class="project-source" href="https://github.com/ThineLord/Hanz-GPT" aria-labelledby="hanz-gpt-title"></a>
+          </article>
+        </div>
+      </section>
+
+      <section id="experience" aria-labelledby="experience-title">
+        <h2 id="experience-title">Experience</h2>
+        <dl class="glass">
+          <div>
+            <dt>Education</dt>
+            <dd>
+              <strong>MPhil in Computer Science and Engineering</strong>
+              <span>The Hong Kong University of Science and Technology</span>
+              <small>2025 – 2027 (expected)</small>
+            </dd>
+            <dd>
+              <strong>B.Eng. in Software Engineering</strong>
+              <span>South China Normal University</span>
+              <small>2021 – 2025</small>
+            </dd>
+          </div>
+          <div>
+            <dt>Award</dt>
+            <dd>
+              <strong>Undergraduate Outstanding Student Scholarship</strong>
+              <span>South China Normal University</span>
+              <small>2024</small>
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <section id="hobbies" aria-label="Hobbies">
+        <div class="hobbies" role="img" aria-label="Glass models of skis, a tennis ball, a xiangqi piece, the ace of spades for Texas Hold’em and a red dragon mahjong tile with a pink back.">
+          <div class="back"><span class="skis"></span></div>
+          <div class="games">
+            <video src="assets/hobbies.mp4" poster="assets/hobbies.webp" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback></video>
+            <video src="assets/hobbies-dark.mp4" poster="assets/hobbies-dark.webp" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback></video>
+          </div>
+          <span class="ace"></span>
+          <span class="mahjong"></span>
+        </div>
+      </section>
+    </main>
+  </div>
+  <dialog id="gallery" aria-label="Project screenshots">
+    <div class="gallery-controls">
+      <div aria-live="polite" aria-atomic="true">
+        <a class="repository"><span></span><svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
+        <p></p>
+      </div>
+      <button type="button" aria-label="Previous screenshot" data-step="-1">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
+      </button>
+      <button type="button" aria-label="Next screenshot" data-step="1">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+      </button>
+      <button type="button" aria-label="Close preview" autofocus>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>
+      </button>
+    </div>
+    <img alt="">
+  </dialog>
+</body>
+</html>
