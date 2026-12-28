@@ -97,7 +97,7 @@ main:has(#projects:target) { padding-block: var(--project-space, max(48px, 50svh
   font-size: clamp(13px, 1.12vw, 15px);
   line-height: 1.46;
 }
-.portal-copy p:lang(zh) { max-width: 17em; }
+.portal-copy p:lang(zh) { white-space: pre-line; }
 .portal-action {
   display: inline-flex;
   align-items: center;
