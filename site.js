@@ -4,9 +4,34 @@ function resolveSection() {
   if (location.hash === '#cv') history.replaceState(history.state, '', '#experience');
 }
 resolveSection();
-try {
-  if (localStorage.getItem('theme') === 'dark') root.dataset.theme = 'dark';
-} catch { /* Storage is optional. */ }
+
+// Only these two public preferences are shared by the three same-origin sites.
+const systemDark = matchMedia('(prefers-color-scheme: dark)');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const defaults = { language: /^zh/i.test(navigator.language) ? 'zh' : 'en', theme: 'system' };
+const choices = { language: ['zh', 'en'], theme: ['system', 'light', 'dark'] };
+const prefs = { ...defaults };
+function readPreference(name, initialize = false) {
+  const key = 'thinelord.' + name;
+  try {
+    const value = localStorage.getItem(key);
+    if (initialize && value === null) {
+      const old = name === 'theme' ? localStorage.getItem('theme') : null;
+      prefs[name] = choices[name].includes(old) ? old : defaults[name];
+      localStorage.setItem(key, prefs[name]);
+    } else {
+      prefs[name] = choices[name].includes(value) ? value : defaults[name];
+    }
+  } catch { /* Keep in-memory selections when storage is unavailable. */ }
+}
+function applyAppearance() {
+  const dark = prefs.theme === 'system' ? systemDark.matches : prefs.theme === 'dark';
+  const resolved = dark ? 'dark' : 'light';
+  if (root.dataset.theme !== resolved) root.dataset.theme = resolved;
+}
+for (const name of Object.keys(prefs)) readPreference(name, true);
+root.lang = prefs.language === 'zh' ? 'zh-CN' : 'en';
+applyAppearance();
 
 document.addEventListener('DOMContentLoaded', () => {
   const theme = document.querySelector('#theme');
@@ -28,7 +53,7 @@ document.addEventListener('DOMContentLoaded', () => {
     slide?.cancel();
     lens.style.width = to.width + 'px';
     lens.style.transform = 'translateX(' + (to.x - left) + 'px)';
-    if (!move || Math.abs(offset) < 1) return;
+    if (!move || Math.abs(offset) < 1 || reducedMotion.matches) return;
 
     // A little extra width during travel, then a short, damped settling motion.
     const stretch = Math.min(28, Math.abs(offset) * .22);
@@ -106,16 +131,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.addEventListener('visibilitychange', updateScenes);
 
-  theme.hidden = false;
-  theme.setAttribute('aria-pressed', dark());
-  function switchTheme() {
-    root.dataset.theme = dark() ? 'light' : 'dark';
-    theme.setAttribute('aria-pressed', dark());
-    updateScenes();
-    try { localStorage.setItem('theme', root.dataset.theme); } catch {}
-  }
-  theme.addEventListener('click', switchTheme);
-
   function showSection(move) {
     resolveSection();
     if (gallery.open) gallery.close();
@@ -173,6 +188,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   function advance(step) {
     showShot(current + step);
+    if (reducedMotion.matches) return;
     picture.animate([
       { opacity: .35, transform: 'translateX(' + step * 12 + 'px)' },
       { opacity: 1, transform: 'none' }
@@ -211,6 +227,68 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     start = null;
   });
+  const menu = document.querySelector('#preferences');
+  const summary = menu.querySelector('summary');
+  const translations = [];
+  for (const [field, attr] of [['zh', null], ['zh-label', 'aria-label'], ['zh-alt', 'alt'], ['zh-view', 'data-view']]) {
+    for (const el of document.querySelectorAll('[data-' + field + ']')) {
+      const en = attr ? el.getAttribute(attr) : el.textContent;
+      const zh = el.getAttribute('data-' + field);
+      translations.push(chinese => {
+        const value = chinese ? zh : en;
+        if (attr) el.setAttribute(attr, value);
+        else el.textContent = value;
+      });
+    }
+  }
+  let renderedLanguage;
+  function applyPreferences() {
+    applyAppearance();
+    theme.setAttribute('aria-pressed', dark());
+    updateScenes();
+    for (const radio of menu.querySelectorAll('input')) radio.checked = prefs[radio.name] === radio.value;
+    if (renderedLanguage === prefs.language) return;
+    renderedLanguage = prefs.language;
+    const chinese = renderedLanguage === 'zh';
+    root.lang = chinese ? 'zh-CN' : 'en';
+    for (const translate of translations) translate(chinese);
+    summary.querySelector('span').textContent = chinese ? '中' : 'EN';
+    if (gallery.open) showShot(current);
+    placeLens(selected());
+  }
+  function choose(name, value) {
+    prefs[name] = value;
+    try { localStorage.setItem('thinelord.' + name, value); } catch {}
+    applyPreferences();
+  }
+  theme.hidden = menu.hidden = false;
+  theme.addEventListener('click', () => choose('theme', dark() ? 'light' : 'dark'));
+  menu.addEventListener('change', ({target}) => choose(target.name, target.value));
+  menu.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    menu.open = false;
+    summary.focus();
+  });
+  for (const event of ['pointerdown', 'focusin']) {
+    document.addEventListener(event, ({target}) => {
+      if (menu.open && !menu.contains(target)) menu.open = false;
+    });
+  }
+  systemDark.addEventListener('change', () => {
+    if (prefs.theme === 'system') applyPreferences();
+  });
+  function restorePreferences(key = null) {
+    const names = Object.keys(prefs).filter(name => key === null || key === 'thinelord.' + name);
+    if (!names.length) return;
+    for (const name of names) readPreference(name);
+    applyPreferences();
+  }
+  window.addEventListener('storage', event => restorePreferences(event.key));
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) restorePreferences();
+  });
+  // Another tab may have changed its selection while the document was loading.
+  restorePreferences();
   showSection(false);
   window.addEventListener('hashchange', () => showSection(true));
   new ResizeObserver(() => placeLens(selected())).observe(nav);

@@ -7,10 +7,12 @@
   <meta name="description" content="Hanzhi You is an MPhil student in Computer Science and Engineering at HKUST studying long-term memory, retrieval and privacy in AI agents.">
   <link rel="icon" href="assets/monogram.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=d48c4791fb8f">
-  <link rel="stylesheet" href="lamp.css?v=6341c51383cf">
-  <script src="site.js"></script>
-  <script src="lamp.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=fbb4198f90ec">
+  <link rel="stylesheet" href="lamp.css?v=0ee14ed7b2b7">
+  <link rel="stylesheet" href="monitors.css?v=6efcfa869408">
+  <script src="site.js?v=4d17ffd45ae5"></script>
+  <script src="monitors.js?v=e12c596acaab" defer></script>
+  <script src="lamp.js?v=dfc670a68e01" defer></script>
   <script src="ink.js" defer></script>
   <script src="feather.js" defer></script>
 </head>
@@ -28,18 +30,39 @@
   </div>
   <div class="page">
     <header>
-      <a class="signature" href="#about" aria-label="Hanzhi You, home">
+      <a class="signature" href="#about" aria-label="Hanzhi You, home" data-zh-label="Hanzhi You 主页">
         <img src="assets/monogram.svg" alt="" width="53" height="39">
       </a>
-      <nav aria-label="Sections">
+      <nav aria-label="Sections" data-zh-label="页面导航">
         <span class="lens" aria-hidden="true"></span>
-        <a href="#about">About</a>
-        <a href="#research">Research</a>
-        <a href="#projects">Projects</a>
-        <a href="#experience">Experience</a>
-        <a href="#hobbies">Hobbies</a>
+        <a href="#about" data-zh="简介">About</a>
+        <a href="#research" data-zh="研究">Research</a>
+        <a href="#projects" data-zh="项目">Projects</a>
+        <a href="#experience" data-zh="经历">Experience</a>
+        <a href="#hobbies" data-zh="爱好">Hobbies</a>
       </nav>
-      <button id="theme" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+      <details id="preferences" hidden>
+        <summary aria-label="Language and appearance" data-zh-label="语言与外观">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.5" ry="9.5"/><path d="M2.5 12h19"/>
+          </svg>
+          <span>EN</span>
+        </summary>
+        <div class="settings">
+          <fieldset>
+            <legend data-zh="语言">Language</legend>
+            <label lang="en"><input type="radio" name="language" value="en">English</label>
+            <label lang="zh-CN"><input type="radio" name="language" value="zh">中文</label>
+          </fieldset>
+          <fieldset>
+            <legend data-zh="外观">Appearance</legend>
+            <label><input type="radio" name="theme" value="system"><span data-zh="跟随系统">System</span></label>
+            <label><input type="radio" name="theme" value="light"><span data-zh="浅色">Light</span></label>
+            <label><input type="radio" name="theme" value="dark"><span data-zh="深色">Dark</span></label>
+          </fieldset>
+        </div>
+      </details>
+      <button id="theme" type="button" aria-label="Dark mode" data-zh-label="深色模式" aria-pressed="false" hidden>
         <span class="switch" aria-hidden="true"></span>
       </button>
     </header>
@@ -47,131 +70,142 @@
     <main>
       <section id="about" class="illustrated" aria-labelledby="name">
         <h1 id="name">Hanzhi <i>You</i></h1>
-        <button class="sculpture feather" type="button" aria-label="Replay the handwritten signature">
+        <button class="sculpture feather" type="button" aria-label="Replay the handwritten signature" data-zh-label="重播手写签名">
           <canvas class="ink" aria-hidden="true"></canvas>
           <canvas class="quill" aria-hidden="true"></canvas>
         </button>
         <p class="affiliation" lang="de">Wovon man nicht sprechen kann, darüber muss man schweigen.</p>
         <div class="profile">
-          <span class="location">Hong Kong</span>
-          <a class="email" href="mailto:hyou@connect.ust.hk">Email</a>
+          <span class="location" data-zh="香港">Hong Kong</span>
+          <a class="email" href="mailto:hyou@connect.ust.hk" data-zh="邮箱">Email</a>
           <a class="github" href="https://github.com/ThineLord" rel="me">GitHub</a>
           <a class="twitter" href="https://x.com/Hanzhi_U" rel="me" aria-label="X (Twitter) @Hanzhi_U">@Hanzhi_U</a>
         </div>
       </section>
 
       <section id="research" aria-labelledby="research-title">
-        <h2 id="research-title">Research</h2>
+        <h2 id="research-title" data-zh="研究">Research</h2>
         <div class="glass">
           <article>
             <img src="assets/memory.svg" width="124" height="90" alt="">
             <div>
-              <h3>What’s Behind Privacy Evaluation in AI Agents?</h3>
-              <p>What can a cloud model infer from the memories an AI agent shares?</p>
+              <h3 data-zh="如何评估 AI 智能体的隐私风险？">What’s Behind Privacy Evaluation in AI Agents?</h3>
+              <p data-zh="云端模型能从智能体共享的记忆中推断出什么？">What can a cloud model infer from the memories an AI agent shares?</p>
             </div>
           </article>
           <article>
             <img src="assets/retrieval.svg" width="124" height="90" alt="">
             <div>
-              <h3>Code retrieval for AI agents</h3>
-              <p>How do coding agents find the right place to make a change?</p>
+              <h3 data-zh="智能体的代码检索">Code retrieval for AI agents</h3>
+              <p data-zh="编程智能体如何找到需要修改的代码？">How do coding agents find the right place to make a change?</p>
             </div>
           </article>
         </div>
       </section>
 
       <section id="projects" aria-labelledby="projects-title">
-        <h2 id="projects-title">Projects</h2>
+        <h2 id="projects-title" data-zh="项目">Projects</h2>
         <div class="project-links">
-          <a class="project-link glass" href="https://thinelord.github.io/conference-monitor/"
+          <a class="project-link deadlines" href="https://thinelord.github.io/conference-monitor/"
              aria-labelledby="conference-title conference-action" aria-describedby="conference-summary">
-            <img src="assets/calendar.svg" width="72" height="72" alt="">
-            <div>
-              <h3 id="conference-title">Conference Monitor</h3>
-              <p id="conference-summary">Track AI and CS conference deadlines in your time zone.</p>
+            <div class="portal glass">
+              <div class="portal-copy">
+                <h3 id="conference-title">Conference Monitor</h3>
+                <p id="conference-summary" data-zh="按本地时间查看 AI 与计算机会议的截稿日期。">Track AI and CS conference deadlines in your time zone.</p>
+                <span class="portal-action" id="conference-action"><span data-zh="查看日程">View deadlines</span><svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></span>
+              </div>
+              <div class="artifact" aria-hidden="true">
+                <div class="watch">
+                  <div class="dial">
+                    <span class="date"></span>
+                    <i class="hand hour"></i><i class="hand minute"></i><i class="hand second"></i>
+                  </div>
+                </div>
+              </div>
             </div>
-            <span id="conference-action">Open site<svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></span>
           </a>
-          <a class="project-link glass" href="https://thinelord.github.io/ai-model-monitor/"
+          <a class="project-link intelligence" href="https://thinelord.github.io/ai-model-monitor/"
              aria-labelledby="models-title models-action" aria-describedby="models-summary">
-            <img src="assets/model-layers.svg" width="72" height="72" alt="">
-            <div>
-              <h3 id="models-title">AI Model Monitor</h3>
-              <p id="models-summary">Track model releases and compare specs and pricing.</p>
+            <div class="portal glass">
+              <div class="portal-copy">
+                <h3 id="models-title">AI Model Monitor</h3>
+                <p id="models-summary" data-zh="追踪新模型发布，比较参数与价格。">Compare the specs and prices of new AI models.</p>
+                <span class="portal-action" id="models-action"><span data-zh="浏览模型">Explore models</span><svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></span>
+              </div>
+              <div class="artifact" aria-hidden="true"><div class="knot"></div></div>
             </div>
-            <span id="models-action">Open site<svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></span>
           </a>
         </div>
         <div class="project-grid">
           <article class="project-slot">
             <div class="project glass">
               <div class="thumbnail">
-                <img src="assets/projects/research-workspace.webp" width="1440" height="1000" decoding="sync" data-view="Workspace"
-                     alt="Auto Research Agent workspace comparing two cache policies with a local model.">
-                <img src="assets/projects/research-analytics.webp" loading="lazy" data-view="Analytics" hidden
-                     alt="Analytics showing the score trend over three research rounds.">
+                <img src="assets/projects/research-workspace.webp" width="1440" height="1000" decoding="sync" data-view="Workspace" data-zh-view="工作区"
+                     alt="Auto Research Agent workspace comparing two cache policies with a local model." data-zh-alt="Auto Research Agent 在本地比较两种缓存策略。">
+                <img src="assets/projects/research-analytics.webp" loading="lazy" data-view="Analytics" data-zh-view="分析" hidden
+                     alt="Analytics showing the score trend over three research rounds." data-zh-alt="三轮研究的评分变化。">
                 <svg aria-hidden="true"><use href="#expand"/></svg>
               </div>
               <h3 id="auto-research-agent-title">Auto Research Agent<svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></h3>
-              <p>Run local experiments and compare research drafts.</p>
+              <p data-zh="在本地运行实验，比较不同版本的研究草稿。">Run local experiments and compare research drafts.</p>
             </div>
-            <a class="preview" href="assets/projects/research-workspace.webp" aria-label="Preview Auto Research Agent screenshots"></a>
+            <a class="preview" href="assets/projects/research-workspace.webp" aria-label="Preview Auto Research Agent screenshots" data-zh-label="预览 Auto Research Agent 截图"></a>
             <a class="project-source" href="https://github.com/ThineLord/auto-research-agent" aria-labelledby="auto-research-agent-title"></a>
           </article>
           <article class="project-slot">
             <div class="project glass">
               <div class="thumbnail">
-                <img class="fit" src="assets/projects/localgpt-gallery.webp" width="1280" height="720" decoding="sync" data-view="Gallery demo"
-                     alt="LocalGPT gallery with six sample landscape illustrations.">
-                <img src="assets/projects/localgpt-chat.webp" loading="lazy" data-view="Chat demo" hidden
-                     alt="LocalGPT chat with a sample weekend plan and a sidebar of projects.">
+                <img class="fit" src="assets/projects/localgpt-gallery.webp" width="1280" height="720" decoding="sync" data-view="Gallery demo" data-zh-view="图库演示"
+                     alt="LocalGPT gallery with six sample landscape illustrations." data-zh-alt="LocalGPT 图库中的六张风景示例。">
+                <img src="assets/projects/localgpt-chat.webp" loading="lazy" data-view="Chat demo" data-zh-view="对话演示" hidden
+                     alt="LocalGPT chat with a sample weekend plan and a sidebar of projects." data-zh-alt="LocalGPT 的周末计划示例对话和项目侧栏。">
                 <svg aria-hidden="true"><use href="#expand"/></svg>
               </div>
               <h3 id="localgpt-title">LocalGPT<svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></h3>
-              <p>Chat and generate images with models on your device.</p>
+              <p data-zh="用本机模型对话和生成图像。">Chat and generate images with models on your device.</p>
             </div>
-            <a class="preview" href="assets/projects/localgpt-gallery.webp" aria-label="Preview LocalGPT screenshots"></a>
+            <a class="preview" href="assets/projects/localgpt-gallery.webp" aria-label="Preview LocalGPT screenshots" data-zh-label="预览 LocalGPT 截图"></a>
             <a class="project-source" href="https://github.com/ThineLord/localgpt" aria-labelledby="localgpt-title"></a>
           </article>
           <article class="project-slot">
             <div class="project glass">
               <div class="thumbnail">
-                <img src="assets/projects/hanz-loss.webp" width="1440" height="960" decoding="sync" data-view="Validation loss"
-                     alt="Terminal plot of validation loss from a 240-step Hanz-GPT demo on Tiny Shakespeare.">
-                <img src="assets/projects/hanz-log.webp" loading="lazy" data-view="Training log" hidden
-                     alt="Terminal showing the training and validation losses up to step 240.">
+                <img src="assets/projects/hanz-loss.webp" width="1440" height="960" decoding="sync" data-view="Validation loss" data-zh-view="验证损失"
+                     alt="Terminal plot of validation loss from a 240-step Hanz-GPT demo on Tiny Shakespeare." data-zh-alt="Hanz-GPT 在 Tiny Shakespeare 上训练 240 步的验证损失曲线。">
+                <img src="assets/projects/hanz-log.webp" loading="lazy" data-view="Training log" data-zh-view="训练日志" hidden
+                     alt="Terminal showing the training and validation losses up to step 240." data-zh-alt="前 240 步的训练损失和验证损失。">
                 <svg aria-hidden="true"><use href="#expand"/></svg>
               </div>
               <h3 id="hanz-gpt-title">Hanz-GPT<svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></h3>
-              <p>A nanoGPT fork for training on Apple silicon.</p>
+              <p data-zh="适配 Apple 芯片的 nanoGPT 训练项目。">A nanoGPT fork for training on Apple silicon.</p>
             </div>
-            <a class="preview" href="assets/projects/hanz-loss.webp" aria-label="Preview Hanz-GPT screenshots"></a>
+            <a class="preview" href="assets/projects/hanz-loss.webp" aria-label="Preview Hanz-GPT screenshots" data-zh-label="预览 Hanz-GPT 截图"></a>
             <a class="project-source" href="https://github.com/ThineLord/Hanz-GPT" aria-labelledby="hanz-gpt-title"></a>
           </article>
         </div>
       </section>
 
       <section id="experience" aria-labelledby="experience-title">
-        <h2 id="experience-title">Experience</h2>
+        <h2 id="experience-title" data-zh="经历">Experience</h2>
         <dl class="glass">
           <div>
-            <dt>Education</dt>
+            <dt data-zh="教育背景">Education</dt>
             <dd>
-              <strong>MPhil in Computer Science and Engineering</strong>
-              <span>The Hong Kong University of Science and Technology</span>
-              <small>2025 – 2027 (expected)</small>
+              <strong data-zh="计算机科学与工程哲学硕士">MPhil in Computer Science and Engineering</strong>
+              <span data-zh="香港科技大学">The Hong Kong University of Science and Technology</span>
+              <small data-zh="2025 – 2027（预计）">2025 – 2027 (expected)</small>
             </dd>
             <dd>
-              <strong>B.Eng. in Software Engineering</strong>
-              <span>South China Normal University</span>
+              <strong data-zh="软件工程工学学士">B.Eng. in Software Engineering</strong>
+              <span data-zh="华南师范大学">South China Normal University</span>
               <small>2021 – 2025</small>
             </dd>
           </div>
         </dl>
       </section>
 
-      <section id="hobbies" aria-label="Hobbies">
-        <div class="hobbies" role="img" aria-label="Glass models of skis, a tennis ball, a xiangqi piece, the ace of spades for Texas Hold’em and a red dragon mahjong tile with a pink back.">
+      <section id="hobbies" aria-label="Hobbies" data-zh-label="爱好">
+        <div class="hobbies" role="img" aria-label="Glass models of skis, a tennis ball, a xiangqi piece, the ace of spades for Texas Hold’em and a red dragon mahjong tile with a pink back." data-zh-label="玻璃质感的滑雪板、网球、象棋、黑桃 A 和粉色背面的红中麻将牌。">
           <div class="back"><span class="skis"></span></div>
           <div class="games">
             <video src="assets/hobbies.mp4" poster="assets/hobbies.webp" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback></video>
@@ -183,19 +217,19 @@
       </section>
     </main>
   </div>
-  <dialog id="gallery" aria-label="Project screenshots">
+  <dialog id="gallery" aria-label="Project screenshots" data-zh-label="项目截图">
     <div class="gallery-controls">
       <div aria-live="polite" aria-atomic="true">
         <a class="repository"><span></span><svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
         <p></p>
       </div>
-      <button type="button" aria-label="Previous screenshot" data-step="-1">
+      <button type="button" aria-label="Previous screenshot" data-zh-label="上一张截图" data-step="-1">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
       </button>
-      <button type="button" aria-label="Next screenshot" data-step="1">
+      <button type="button" aria-label="Next screenshot" data-zh-label="下一张截图" data-step="1">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
       </button>
-      <button type="button" aria-label="Close preview" autofocus>
+      <button type="button" aria-label="Close preview" data-zh-label="关闭预览" autofocus>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>
       </button>
     </div>

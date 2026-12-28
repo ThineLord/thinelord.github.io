@@ -19,7 +19,7 @@
     sourceY = box.top + box.width * .48;
     surfaces = [];
     for (const el of document.querySelectorAll('.glass, .lens, .profile > *, #research article, #gallery, #gallery button, #theme, .hobbies span')) {
-      const node = el.closest('.project-slot') || (el.matches('.lens') ? document.querySelector('nav [aria-current]') : el);
+      const node = el.closest('.project-slot, .project-link') || (el.matches('.lens') ? document.querySelector('nav [aria-current]') : el);
       const r = (node || el).getBoundingClientRect();
       if (!r.width) continue;
       const dx = r.left + r.width / 2 - sourceX, dy = r.top + r.height / 2 - sourceY;
