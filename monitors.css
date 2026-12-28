@@ -144,14 +144,14 @@ main:has(#projects:target) { padding-block: var(--project-space, max(48px, 50svh
 .knot, .watch { position: absolute; z-index: 1; }
 .knot {
   inset: 4%;
-  background: url("assets/model-knot.webp") no-repeat 50% 50% / 500% 500%;
+  background: url("assets/model-knot-49.webp?v=ed8e0b3afa98") no-repeat 50% 50% / 700% 700%;
   transform: translateY(calc(-2% - var(--open) * 1%)) rotate(calc(-12deg + 18deg * var(--open) + 8deg * var(--pitch)));
   filter: drop-shadow(0 9px 6px #08657235) drop-shadow(0 2px 1px #074f7030);
 }
 @supports (width: mod(10px, 3px)) {
   .knot {
-    --frame: round(nearest, clamp(0, 12 + var(--yaw) * 9 + var(--sweep) * 10 + var(--pitch) * 3, 24), 1);
-    background-position: calc(mod(var(--frame), 5) * 25%) calc(round(down, var(--frame) / 5, 1) * 25%);
+    --frame: round(nearest, clamp(0, 24 + var(--yaw) * 18 + var(--sweep) * 20 + var(--pitch) * 6, 48), 1);
+    background-position: calc(mod(var(--frame), 7) * 100% / 6) calc(round(down, var(--frame) / 7, 1) * 100% / 6);
   }
 }
 [data-theme="dark"] .knot {
@@ -160,21 +160,35 @@ main:has(#projects:target) { padding-block: var(--project-space, max(48px, 50svh
 
 /* A sapphire bezel, recessed chapter ring, watch hands and a moving crystal highlight. */
 .watch {
-  --steel: conic-gradient(from calc(30deg + var(--yaw) * 32deg),
+  --gloss: calc(30deg + var(--yaw) * 32deg);
+  --steel: conic-gradient(from var(--gloss),
     #486cbd, #eafaff 8%, #5880be 14%, #164188 19%, #cceaff 27%, #547bc3 33%,
     #daf6ff 40%, #fff 42%, #557acd 49%, #103777 53%, #bce2ff 62%,
     #6688d5 69%, #fcffff 77%, #688fe0 83%, #d7f5ff 95%, #486cbd);
   border-radius: 50%;
   inset: 11%;
-  background: var(--steel);
+  background: repeating-conic-gradient(#fff3 0 .6deg, #102f6029 1deg 2deg), var(--steel);
   box-shadow:
     inset 1px 1px 2px white, inset -1px -1px 2px #a3d6ff,
     0 0 0 1px #5c82b6, 1px 1px 0 2px #b5deff, 1px 2px 0 2px #3456a7,
     2px 4px 0 2px #79a5e9, 2px 5px 0 2px #365197, 3px 6px 1px 2px #c5edff,
-    3px 7px 0 2px #5571b4, 4px 15px 14px -2px #193f8975;
+    3px 7px 0 2px #385ca3, 4px 16px 14px -2px #193f8975;
   transform: perspective(440px) translateY(-4%) rotateZ(calc(-12deg + var(--open) * 10deg))
     rotateX(calc(17deg - var(--open) * 10deg - var(--pitch) * 16deg))
     rotateY(calc(-14deg + var(--yaw) * 21deg));
+}
+.crown {
+  position: absolute;
+  left: 100%;
+  top: 43%;
+  height: 17%;
+  width: 7%;
+  border-radius: 25%;
+  z-index: -1;
+  background:
+    repeating-linear-gradient(90deg, #f2fbff8c, #28487691 1px, transparent 2px),
+    linear-gradient(#1c4383, #bbe1ff 8%, #fff 32%, #6294d3 55%, #163678 79%, #ceddff 96%);
+  box-shadow: inset 0 0 0 .6px #2c548e, 1px 2px 1px #3658a09c;
 }
 .watch::before, .watch::after, .dial, .dial::before, .dial::after {
   position: absolute;
@@ -182,31 +196,49 @@ main:has(#projects:target) { padding-block: var(--project-space, max(48px, 50svh
   border-radius: inherit;
 }
 .watch::before {
-  inset: 2%;
-  background: conic-gradient(from -40deg, #f5ffff, #4173cb, #92c8ff, #2b458c, #acdaff, #2546a4, #749ef3, #f5ffff);
-  box-shadow: 0 0 2px #2655ad, inset 0 0 3px #0c367c;
+  inset: 2.4%;
+  background: var(--steel);
+  transform: rotate(18deg);
+  box-shadow: 0 0 0 .6px #143766, 0 0 0 1.2px #e6f6ffbd, inset 0 0 3px #0c367c;
 }
 .dial {
-  inset: 7%;
+  --finish: repeating-conic-gradient(from var(--gloss), #fff1, #3266920d .6deg, transparent 1.8deg),
+    conic-gradient(from var(--gloss), #ffffff0a, #edfaff3d 12%, #22559a0d 24%, #fff6 46%, #082f6312 59%, #ffffff0a);
+  inset: 8%;
   color: #163e82;
-  background: radial-gradient(circle at 55% 47%, #f2fbff, #c0dcff 55%, #71a3ea 80%);
+  background: var(--finish), radial-gradient(circle at 55% 47%, #f6fbff, #c0dcff 55%, #71a3ea 80%);
   box-shadow: 0 0 0 1px #27579e, 0 0 0 2px #e2fbffdc,
     inset 2px 4px 7px #283c7d88, inset -1px -3px 3px white;
   container-type: inline-size;
 }
 [data-theme="dark"] .dial {
   color: #caebff;
-  background: radial-gradient(ellipse at 30% 70%, #527acf, #163774 60%, #091a43);
+  background: var(--finish), radial-gradient(ellipse at 30% 70%, #315ab2, #102d68 60%, #051539);
   box-shadow: 0 0 1px 1px #122e77, 0 0 0 2px #caefffcc, inset 2px 3px 8px #001038c9, inset -2px -2px 7px #82cdff;
+}
+.engraving {
+  position: absolute;
+  inset: 16%;
+  border-radius: 50%;
+  box-shadow: 0 0 0 .65cqw #183f7b33, inset 0 .8cqw 0 #f4fbff6b;
+  background: repeating-radial-gradient(closest-side, #0c336506, #fff1 .6cqw, transparent 1.9cqw);
+}
+.engraving::before {
+  content: "";
+  position: absolute;
+  inset: 69% 37% 9%;
+  background: currentColor;
+  mask: url("assets/monogram.svg") center / contain no-repeat;
+  opacity: .85;
 }
 .dial::before {
   inset: 5%;
-  background: repeating-conic-gradient(from -.8deg, currentColor 0 1.6deg, transparent 1.8deg 6deg);
+  background: repeating-conic-gradient(from -.65deg, currentColor 0 1.3deg, transparent 1.5deg 6deg);
   mask: radial-gradient(closest-side, transparent 92%, #000 93%);
 }
 .dial::after {
   inset: 5%;
-  background: repeating-conic-gradient(from -1.7deg, currentColor 0 3.4deg, transparent 3.6deg 30deg);
+  background: repeating-conic-gradient(from -2.4deg, #5472a4, currentColor .85deg 3deg, #fff 4deg, #193766 4.8deg, transparent 5deg 30deg);
   mask: radial-gradient(closest-side, transparent 78%, #000 80%);
 }
 .date {
@@ -220,7 +252,7 @@ main:has(#projects:target) { padding-block: var(--project-space, max(48px, 50svh
   border-radius: 2px;
   letter-spacing: -.04em;
   padding-inline: 1.6cqw;
-  box-shadow: inset 0 1px 2px #244a9b88, 0 1px 1px #fff7;
+  box-shadow: inset 0 1px 2px #244a9b88, 0 0 0 .7cqw #2847768c, 0 .9cqw 0 1cqw #fff9;
 }
 .date:empty { display: none; }
 .hand {
@@ -232,12 +264,12 @@ main:has(#projects:target) { padding-block: var(--project-space, max(48px, 50svh
   transform-origin: 50% 100%;
   transform: translateX(-50%) rotate(var(--angle));
   border-radius: 100% 100% 20% 20%;
-  background: linear-gradient(90deg,#7cacff, currentColor 48%,currentColor 72%,#5987e3);
+  background: linear-gradient(90deg, #38619a, currentColor 20% 48%, #e6f4ff 49%, currentColor 72%, #315884);
   box-shadow: 1px 1px 2px #0c285961;
 }
 .hour { --angle: -56deg; }
 .minute { --angle: 50deg; height: 37%; width: 3.6%; }
-.second { --angle: 163deg; height: 41%; width: 1.55%; background: #fc603c; }
+.second { --angle: 163deg; height: 41%; width: 1.45%; background: #ff4e29; }
 .second::before {
   position: absolute;
   content: "";
@@ -255,15 +287,15 @@ main:has(#projects:target) { padding-block: var(--project-space, max(48px, 50svh
   width: 7cqw;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: radial-gradient(circle at 38% 25%, white, #7faae2 38%, #0b327d 86%);
+  background: radial-gradient(closest-side, #b0ceef 10%, #1c437d 29%, transparent 48%), var(--steel);
   box-shadow: 0 0 0 1px #c5eaff, 0 1px 3px #002243;
 }
 .watch::after {
   inset: .5%;
   background:
-    radial-gradient(ellipse 80% 75% at 27% 7%, #ffffffa8, transparent 53%),
-    linear-gradient(calc(130deg + var(--pitch) * 16deg), transparent 20%, #ffffff47 42%, #fff0 43%) calc(52% - 45% * var(--yaw)) 0 / 154% 100%,
-    radial-gradient(closest-side, transparent 75%, #d7faff25 86%, #ffffff92 94%, transparent);
+    radial-gradient(ellipse 70% 53% at 21% 5%, #ffffffad, transparent 53%),
+    linear-gradient(calc(130deg + var(--pitch) * 16deg), transparent 20%, #ffffff3b 41%, #fff0 42%, #ffffff26 46%, transparent 47%) calc(52% - 45% * var(--yaw)) 0 / 154% 100%,
+    radial-gradient(closest-side, transparent 75%, #d7faff25 86%, #ffffff55 94%, transparent);
   box-shadow: inset 0 0 2px #fff;
 }
 

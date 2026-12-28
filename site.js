@@ -259,8 +259,8 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   import('./preferences.js?v=9c23dc89e257').then(({mountPreferences}) => {
     controls = mountPreferences(document.querySelector('#preferences'), {
-      globeURL: 'assets/globe.webp?v=1fda20dc443a',
-      switchURL: 'assets/switch.webp',
+      globeURL: 'assets/globe.webp?v=6ccdea6ff9a7',
+      switchURL: 'assets/switch.webp?v=817e716f29ce',
       onLanguage: value => choose('language', value),
       onTheme: value => choose('theme', value)
     });
