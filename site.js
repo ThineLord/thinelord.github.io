@@ -257,7 +257,7 @@ document.addEventListener('DOMContentLoaded', () => {
     try { localStorage.setItem('thinelord.' + name, value); } catch {}
     applyPreferences();
   }
-  import('./preferences.js?v=9c23dc89e257').then(({mountPreferences}) => {
+  import('./preferences.js?v=bd6f36dff687').then(({mountPreferences}) => {
     controls = mountPreferences(document.querySelector('#preferences'), {
       globeURL: 'assets/globe.webp?v=6ccdea6ff9a7',
       switchURL: 'assets/switch.webp?v=817e716f29ce',
