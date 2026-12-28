@@ -83,36 +83,6 @@ body::before {
   .lighting { --size: min(61px, (100vw - var(--frame)) / 2 - 5px); --top: 32px; }
 }
 
-/* The bevel stays fixed while the O and I ends pivot around the centre. */
-@property --rock { syntax: "<number>"; inherits: true; initial-value: 1; }
-#theme { --rock: 1; border-radius: 25%; }
-#theme[aria-pressed="true"] { --rock: 15; }
-.switch, .switch::before, .switch::after {
-  content: "";
-  position: absolute;
-  pointer-events: none;
-  inset: 0;
-}
-.switch {
-  --rock: inherit;
-  transition: --rock .34s cubic-bezier(.25, .05, .2, 1.24), filter .24s;
-  filter: drop-shadow(0 2px 2px #1d365745);
-}
-.switch::before, .switch::after {
-  background: url("assets/switch.webp") 0 0 / 1700% 200% no-repeat;
-  background-position-x: calc(round(nearest, clamp(0, var(--rock), 16), 1) * 6.25%);
-}
-.switch::after {
-  background-position-y: 100%;
-  opacity: var(--lamp-power);
-  filter: drop-shadow(-1px calc(-1px - .6px * var(--lamp-aim)) 2.4px rgb(255 180 86 / calc(.6 * var(--lit, 0))));
-}
-@media (hover: hover) and (pointer: fine) {
-  #theme:hover .switch { --rock: 3; filter: drop-shadow(0 3px 3px #23395652) brightness(1.065); }
-  #theme[aria-pressed="true"]:hover .switch { --rock: 13; }
-}
-#theme[aria-pressed]:active .switch { --rock: 8; transition-duration: .095s; }
-
 /* Reflections stay inside the spherical shell and the tilted chess-piece bevel. */
 .games::before, .games::after {
   content: "";
@@ -145,7 +115,7 @@ body::before {
 
 /* The side facing the lamp picks up a warm reflection. The narrow, bright
    part follows the polished bevel, leaving text and screenshots clear. */
-.glass, .lens, #theme, #gallery, .gallery-controls button {
+.glass, .lens, #gallery, .gallery-controls button {
   --flash: rgb(255 231 179 / calc(.97 * var(--lit, 0)));
   --spill: rgb(255 188 109 / calc(.21 * var(--lit, 0)));
   --warm-rim: radial-gradient(ellipse 39% 86% at var(--glint, 22%) 0%, var(--flash), transparent);

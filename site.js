@@ -34,7 +34,7 @@ root.lang = prefs.language === 'zh' ? 'zh-CN' : 'en';
 applyAppearance();
 
 document.addEventListener('DOMContentLoaded', () => {
-  const theme = document.querySelector('#theme');
+  let controls;
   const nav = document.querySelector('nav');
   const links = [...nav.querySelectorAll('a')];
   const lens = nav.querySelector('.lens');
@@ -227,8 +227,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     start = null;
   });
-  const menu = document.querySelector('#preferences');
-  const summary = menu.querySelector('summary');
   const translations = [];
   for (const [field, attr] of [['zh', null], ['zh-label', 'aria-label'], ['zh-alt', 'alt'], ['zh-view', 'data-view']]) {
     for (const el of document.querySelectorAll('[data-' + field + ']')) {
@@ -244,15 +242,13 @@ document.addEventListener('DOMContentLoaded', () => {
   let renderedLanguage;
   function applyPreferences() {
     applyAppearance();
-    theme.setAttribute('aria-pressed', dark());
+    controls?.update(prefs.language, prefs.theme, dark());
     updateScenes();
-    for (const radio of menu.querySelectorAll('input')) radio.checked = prefs[radio.name] === radio.value;
     if (renderedLanguage === prefs.language) return;
     renderedLanguage = prefs.language;
     const chinese = renderedLanguage === 'zh';
     root.lang = chinese ? 'zh-CN' : 'en';
     for (const translate of translations) translate(chinese);
-    summary.querySelector('span').textContent = chinese ? '中' : 'EN';
     if (gallery.open) showShot(current);
     placeLens(selected());
   }
@@ -261,19 +257,15 @@ document.addEventListener('DOMContentLoaded', () => {
     try { localStorage.setItem('thinelord.' + name, value); } catch {}
     applyPreferences();
   }
-  theme.hidden = menu.hidden = false;
-  theme.addEventListener('click', () => choose('theme', dark() ? 'light' : 'dark'));
-  menu.addEventListener('change', ({target}) => choose(target.name, target.value));
-  menu.addEventListener('keydown', event => {
-    if (event.key !== 'Escape') return;
-    menu.open = false;
-    summary.focus();
-  });
-  for (const event of ['pointerdown', 'focusin']) {
-    document.addEventListener(event, ({target}) => {
-      if (menu.open && !menu.contains(target)) menu.open = false;
+  import('./preferences.js?v=9c23dc89e257').then(({mountPreferences}) => {
+    controls = mountPreferences(document.querySelector('#preferences'), {
+      globeURL: 'assets/globe.webp?v=1fda20dc443a',
+      switchURL: 'assets/switch.webp',
+      onLanguage: value => choose('language', value),
+      onTheme: value => choose('theme', value)
     });
-  }
+    controls.update(prefs.language, prefs.theme, dark());
+  });
   systemDark.addEventListener('change', () => {
     if (prefs.theme === 'system') applyPreferences();
   });

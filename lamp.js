@@ -18,7 +18,7 @@
     sourceX = box.width * .61;
     sourceY = box.top + box.width * .48;
     surfaces = [];
-    for (const el of document.querySelectorAll('.glass, .lens, .profile > *, #research article, #gallery, #gallery button, #theme, .hobbies span')) {
+    for (const el of document.querySelectorAll('.glass, .lens, .profile > *, #research article, #gallery, #gallery button, #preferences, .hobbies span')) {
       const node = el.closest('.project-slot, .project-link') || (el.matches('.lens') ? document.querySelector('nav [aria-current]') : el);
       const r = (node || el).getBoundingClientRect();
       if (!r.width) continue;

@@ -7,12 +7,14 @@
   <meta name="description" content="Hanzhi You is an MPhil student in Computer Science and Engineering at HKUST studying long-term memory, retrieval and privacy in AI agents.">
   <link rel="icon" href="assets/monogram.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=fbb4198f90ec">
-  <link rel="stylesheet" href="lamp.css?v=0ee14ed7b2b7">
+  <link rel="modulepreload" href="preferences.js?v=9c23dc89e257">
+  <link rel="preload" href="assets/globe.webp?v=1fda20dc443a" as="image">
+  <link rel="stylesheet" href="style.css?v=ceadd8e07dff">
+  <link rel="stylesheet" href="lamp.css?v=d1bf5e46736b">
   <link rel="stylesheet" href="monitors.css?v=72f0f24b906a">
-  <script src="site.js?v=4d17ffd45ae5"></script>
+  <script src="site.js?v=d3b56f516d0c"></script>
   <script src="monitors.js?v=e12c596acaab" defer></script>
-  <script src="lamp.js?v=dfc670a68e01" defer></script>
+  <script src="lamp.js?v=d58e79553690" defer></script>
   <script src="ink.js" defer></script>
   <script src="feather.js" defer></script>
 </head>
@@ -41,30 +43,7 @@
         <a href="#experience" data-zh="经历">Experience</a>
         <a href="#hobbies" data-zh="爱好">Hobbies</a>
       </nav>
-      <details id="preferences" hidden>
-        <summary aria-label="Language and appearance" data-zh-label="语言与外观">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.5" ry="9.5"/><path d="M2.5 12h19"/>
-          </svg>
-          <span>EN</span>
-        </summary>
-        <div class="settings">
-          <fieldset>
-            <legend data-zh="语言">Language</legend>
-            <label lang="en"><input type="radio" name="language" value="en">English</label>
-            <label lang="zh-CN"><input type="radio" name="language" value="zh">中文</label>
-          </fieldset>
-          <fieldset>
-            <legend data-zh="外观">Appearance</legend>
-            <label><input type="radio" name="theme" value="system"><span data-zh="跟随系统">System</span></label>
-            <label><input type="radio" name="theme" value="light"><span data-zh="浅色">Light</span></label>
-            <label><input type="radio" name="theme" value="dark"><span data-zh="深色">Dark</span></label>
-          </fieldset>
-        </div>
-      </details>
-      <button id="theme" type="button" aria-label="Dark mode" data-zh-label="深色模式" aria-pressed="false" hidden>
-        <span class="switch" aria-hidden="true"></span>
-      </button>
+      <div id="preferences"></div>
     </header>
 
     <main>
