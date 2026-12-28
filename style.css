@@ -20,16 +20,18 @@
 
 :root {
   color-scheme: light;
-  --paper: #f8fafc;
-  --ink: #182538;
-  --text: #485971;
-  --link: #265aca;
-  --hairline: #2e496921;
-  --glass: #ffffff77;
-  --rim: #fffffff2;
-  --tint: #b6d5ff47;
-  --shade: #38558416;
-  --depth: #3959822b;
+  --paper: #eeefed;
+  --ink: #202e37;
+  --text: #495963;
+  --link: #235967;
+  --hairline: #38525724;
+  --glass: #ffffff63;
+  --rim: #fffffff5;
+  --tint: #b7d0d24d;
+  --shade: #384e591c;
+  --depth: #364e5a40;
+  --refract: #6b92994a;
+  --glaze: #ffffffe0;
   --frame: min(1024px, 86%);
   --ease: cubic-bezier(.22, 1, .32, 1);
   --spring: cubic-bezier(.28, 1.5, .38, 1);
@@ -38,16 +40,18 @@
 
 [data-theme="dark"] {
   color-scheme: dark;
-  --paper: #0e1521;
-  --ink: #f1f5ff;
-  --text: #b7c4d8;
-  --link: #a2c8ff;
-  --hairline: #b0cfff2b;
-  --glass: #52698732;
-  --rim: #d6e5ff66;
-  --tint: #a6caff2c;
-  --shade: #030d214d;
-  --depth: #02071573;
+  --paper: #18242d;
+  --ink: #f3f3ee;
+  --text: #d2dcde;
+  --link: #beeae7;
+  --hairline: #cbdcdd32;
+  --glass: #41586731;
+  --rim: #e3f5fd70;
+  --tint: #94b5bf21;
+  --shade: #03102152;
+  --depth: #02081188;
+  --refract: #99c0cc45;
+  --glaze: #e3f4ff6b;
 }
 
 * { box-sizing: border-box; }
@@ -63,9 +67,9 @@ body {
   color: var(--ink);
   /* Precomposed gradients keep background tiles stable during partial repaints. */
   background:
-    url("assets/grain.png"),
-    url("assets/dawn.png") center / 100% 100% no-repeat,
-    #f8fafc;
+    url("assets/grain.png?v=f6d54221c8b4"),
+    url("assets/dawn.png?v=b5dba5911d4e") center / 100% 100% no-repeat,
+    #eeefed;
 }
 
 .page { width: var(--frame); margin: auto; }
@@ -110,7 +114,7 @@ p a { color: var(--link); font-weight: 520; }
 p a:hover { text-decoration: underline; text-underline-offset: .18em; }
 a:hover { color: var(--link); }
 :focus-visible { outline: 2px solid var(--link); outline-offset: 4px; border-radius: 7px; }
-::selection { background: #84aaff50; }
+::selection { background: #7fa8ac60; }
 svg {
   display: block;
   width: 1.25em;
@@ -131,10 +135,6 @@ header { padding-top: 32px; gap: 14px; position: relative; z-index: 3; }
 .signature { margin: 0 auto 0 -2px; }
 .signature img { display: block; filter: brightness(.5); }
 [data-theme="dark"] .signature img { filter: brightness(0) invert(1); }
-.lens {
-  -webkit-backdrop-filter: blur(18px) saturate(135%);
-  backdrop-filter: blur(18px) saturate(135%);
-}
 nav {
   --inset: 4px;
   position: relative;
@@ -162,14 +162,16 @@ nav a[aria-current] { color: var(--link); }
   inset: var(--inset) auto var(--inset) 0;
   border-radius: inherit;
   pointer-events: none;
+  -webkit-backdrop-filter: blur(9px) saturate(125%);
+  backdrop-filter: blur(9px) saturate(125%);
   background:
     var(--warm-face),
-    linear-gradient(115deg, transparent 39%, var(--glass) 50%, transparent 61%) 0 0 / 300% 100%,
-    radial-gradient(ellipse at 28% 0%, var(--glass), transparent 70%),
-    linear-gradient(155deg, var(--tint), transparent 180%),
-    var(--tint);
-  box-shadow: inset 0 1px 2px var(--rim), inset 0 -2px 4px var(--tint),
-    0 1px 2px var(--shade), 0 3px 9px var(--shade);
+    linear-gradient(114deg, transparent 42%, var(--glaze) 50%, transparent 55%) 0 0 / 300% 100%,
+    radial-gradient(ellipse 73% 45% at 50% 108%, var(--glaze), transparent),
+    linear-gradient(162deg, var(--glass), var(--tint) 59%, transparent),
+    var(--glass);
+  box-shadow: inset 1px 1px 1px var(--rim), inset -1px -2px 2px var(--refract),
+    inset 0 -4px 5px var(--glass), 0 1px 2px var(--shade), 0 5px 12px -3px var(--depth);
   transition: scale .42s var(--spring), box-shadow .24s;
 }
 .lens::before {
@@ -178,10 +180,18 @@ nav a[aria-current] { color: var(--link); }
   inset: 0;
   border-radius: inherit;
   padding: 1px;
-  background: var(--warm-rim), linear-gradient(145deg, var(--rim) 5%, var(--tint) 46%, var(--rim) 86%);
+  background: var(--warm-rim), linear-gradient(145deg, var(--rim) 5%, var(--tint) 44%, var(--rim) 81%, var(--refract));
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
+}
+.lens::after {
+  content: "";
+  position: absolute;
+  inset: 1px 3px;
+  border-radius: inherit;
+  background: radial-gradient(ellipse 28% 13% at var(--spot-x, 32%) 1%, var(--rim), transparent),
+    radial-gradient(ellipse 32% 11% at calc(100% - var(--spot-x, 32%)) 99%, var(--glaze), transparent);
 }
 nav.pressed .lens {
   scale: 1.065 1.16;
@@ -192,14 +202,22 @@ nav.pressed .lens {
 #preferences { --control-size: var(--control); flex: none; width: calc(2 * var(--control-size) + 6px); }
 
 /* One still life, with the skis at the back and the mahjong tile closest. */
-.page:has(#hobbies:target) {
+.page:has(:is(#hobbies, #research, #experience):target) {
   min-height: 100svh;
   display: flex;
   flex-direction: column;
 }
 main:has(#hobbies:target) { flex: 1; display: grid; align-items: center; padding: 0; }
 @property --turn { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --sway { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --toss { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --rebound { syntax: "<number>"; inherits: true; initial-value: 0; }
 .hobbies {
+  --turn: 0; --sway: 0; --rebound: 0; --toss: 0;
+  --arc: calc(var(--rebound) * -3% + var(--sway) * .45%);
+  display: block;
+  appearance: none;
+  cursor: grab;
   width: min(100%, 80svh, 748px, 100svh - 84px);
   aspect-ratio: 1;
   margin: auto;
@@ -207,18 +225,31 @@ main:has(#hobbies:target) { flex: 1; display: grid; align-items: center; padding
   touch-action: pan-y pinch-zoom;
   user-select: none;
   -webkit-user-select: none;
-  transition: --turn .48s var(--ease);
+  transition: --turn .64s cubic-bezier(.19,1.33,.39,1), --sway .56s var(--ease);
 }
+.hobbies:active { cursor: grabbing; transition-duration: .14s; }
 .hobbies > *, .skis, .games video, .hobbies::before {
   position: absolute;
   pointer-events: none;
 }
-.hobbies::before {
+.hobbies::before, .hobbies::after {
   content: "";
-  inset: 82% 6% 3%;
-  background: radial-gradient(ellipse, var(--depth), transparent 69%);
+  position: absolute;
+  inset: 78% 6% 4%;
+  background: radial-gradient(ellipse, var(--depth), transparent 67%);
+  translate: calc(-3% * var(--turn)) 0;
 }
-.games { width: 82%; aspect-ratio: 1; left: 10%; top: 11%; }
+.hobbies::after {
+  pointer-events: none;
+  inset: 84% 17% 6%;
+  background:
+    radial-gradient(ellipse 27% 25% at 41% 68%, #ff779c42, transparent),
+    radial-gradient(ellipse 30% 28% at 67% 44%, #ffc06147, transparent),
+    radial-gradient(ellipse 28% 24% at 30% 48%, #5ca6f636, transparent);
+  opacity: calc(.61 + var(--lamp-power) * .35);
+  translate: calc(var(--turn) * 4%) 0;
+}
+.games { width: 82%; aspect-ratio: 1; left: 10%; top: calc(11% + var(--arc)); }
 .games video { inset: 0; width: 100%; height: 100%; }
 .games video:first-child { mix-blend-mode: multiply; opacity: calc(1 - var(--lamp-power)); }
 .games video:last-child { mix-blend-mode: screen; opacity: var(--lamp-power); }
@@ -226,31 +257,37 @@ main:has(#hobbies:target) { flex: 1; display: grid; align-items: center; padding
   inset: 0;
   overflow: clip;
   /* The ball transmits a little of the skis' blue. The wood is opaque. */
-  mask-image: radial-gradient(ellipse 25.6% 25.6% at 44.6% 46.4%, #0001 94%, #000 103%),
-    radial-gradient(ellipse 16% 15.8% at 66.2% 61.2%, transparent 92%, #000 105%);
+  mask-image: radial-gradient(ellipse 25.6% 25.6% at 44.6% calc(46.4% + var(--arc)), #0001 94%, #000 103%),
+    radial-gradient(ellipse 17% 17.1% at 66.2% calc(61.2% + var(--arc)), transparent 91%, #000 106%);
   mask-composite: intersect;
 }
-.skis::before, .skis::after { background-image: url("assets/skis.webp"); }
-.ace::before, .ace::after { background-image: url("assets/ace.webp"); }
-.mahjong::before, .mahjong::after { background-image: url("assets/tile.webp"); }
 .skis {
-  --depth-x: -2.5%;
+  --atlas: url("assets/skis.webp?v=dfea66c80263");
+  --depth-x: -4.2%;
+  --lift-y: -1.6%;
+  --roll: 5deg;
+  --twist: 3deg;
   width: 42.5%;
   aspect-ratio: 9 / 16;
   left: 52.8%;
-  top: 1%;
-  rotate: 5deg;
+  top: 3.4%;
   transform-origin: 50% 53%;
 }
 .ace {
-  --depth-x: 3%;
+  --atlas: url("assets/ace.webp?v=7ad62b65a391");
+  --depth-x: 4.5%;
+  --lift-y: -9%;
+  --twist: -7deg;
   width: 37%;
   aspect-ratio: 5 / 6;
   left: 2%;
   top: 30%;
 }
 .mahjong {
-  --depth-x: 5%;
+  --atlas: url("assets/tile.webp?v=d102949b0732");
+  --depth-x: 9%;
+  --lift-y: -11%;
+  --twist: 6deg;
   width: 28.5%;
   aspect-ratio: 8 / 9;
   left: 30%;
@@ -258,12 +295,14 @@ main:has(#hobbies:target) { flex: 1; display: grid; align-items: center; padding
 }
 /* Each WebP holds the same eighteen turntable views under both lights.
    Move the objects continuously, snapping only the sampled view. */
-.hobbies span {
-  --pose: round(nearest, clamp(0, 8 + var(--turn) * 8 + var(--lamp-aim) * 4, 17), 1);
+.hobbies :is(.ace, .mahjong, .skis) {
+  --pose: round(nearest, clamp(0, 8 + var(--turn) * 8 + var(--aim) + var(--toss) * 6, 17), 1);
+  --aim: calc(var(--lamp-aim) * 3);
   --column: calc(mod(var(--pose), 6) * 20%);
   --row: calc(round(down, var(--pose) / 6, 1) * 20%);
-  translate: calc(var(--turn) * var(--depth-x)) 0;
-  filter: drop-shadow(3px 8px 9px var(--shade));
+  translate: calc(var(--turn) * var(--depth-x)) calc(var(--sway) * var(--depth-x) * .53 + var(--toss) * var(--lift-y));
+  rotate: calc(var(--roll, 0deg) + var(--twist) * var(--toss));
+  filter: drop-shadow(calc(3px - var(--turn) * 4px) calc(7px + var(--toss) * 10px) 9px var(--shade));
   animation: drift 4.6s ease-in-out infinite alternate;
 }
 .hobbies > .ace { animation-duration: 3.9s; animation-delay: -3.1s; z-index: 2; }
@@ -272,23 +311,28 @@ main:has(#hobbies:target) { flex: 1; display: grid; align-items: center; padding
   from { transform: translateY(-1.6%) rotate(-1.7deg); }
   to { transform: translateY(1.6%) rotate(1.7deg); }
 }
-.hobbies span::before, .hobbies span::after {
+.hobbies :is(.ace, .mahjong, .skis)::before, .hobbies :is(.ace, .mahjong, .skis)::after {
   content: "";
   position: absolute;
   inset: 0;
+  background-image: var(--atlas);
   background-size: 600% 600%;
   background-repeat: no-repeat;
   background-position: var(--column) var(--row);
   opacity: calc(1 - var(--lamp-power));
 }
-.hobbies span::after {
+.hobbies :is(.ace, .mahjong, .skis)::after {
   background-position-y: calc(var(--row) + 60%);
   opacity: var(--lamp-power);
   filter: brightness(calc(.91 + .18 * var(--lit, 0)))
     drop-shadow(-1px calc(-1px - 2px * var(--lamp-aim)) 2px rgb(255 206 143 / calc(.7 * var(--lit, 0))));
 }
 @supports not (width: mod(10px, 3px)) {
-  .hobbies span { --column: 40%; --row: 20%; }
+  .hobbies :is(.ace, .mahjong, .skis) { --column: 40%; --row: 20%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hobbies, .hobbies:active { transition: none; }
+  .hobbies :is(.ace, .mahjong, .skis) { --aim: 0; animation: none; translate: none; }
 }
 
 /* The quill sits alongside the introduction. */
@@ -320,29 +364,30 @@ main:has(#hobbies:target) { flex: 1; display: grid; align-items: center; padding
   position: absolute;
   inset: 78% 16% 10% 18%;
   background: radial-gradient(ellipse, var(--depth), transparent 70%);
-  transform: scaleX(calc(1 - var(--rise, 0) * 1.7));
-  opacity: clamp(.14, .75 - var(--rise, 0) * 5, .75);
+  transform: var(--cast);
+  opacity: var(--shade-strength, .3);
   pointer-events: none;
 }
 .feather canvas { position: absolute; inset: 0; pointer-events: none; }
 .feather:not(.live) .quill {
   transform-origin: 14.2% 86%;
-  background: url("assets/feather.webp") center / contain no-repeat;
+  background: url("assets/feather.webp?v=253717a2407a") center / contain no-repeat;
 }
 .feather:not(.live) { overflow: clip; }
 /* Each row of the sheet is a glass model at 19 angles. Integer poses keep
    a quick reversal on a complete frame, even halfway through a turn. */
 @property --icon-pose { syntax: "<number>"; inherits: true; initial-value: 0; }
 .profile { --icon-size: 26px; margin-top: 26px; font-size: 15px; font-weight: 480; gap: 19px; white-space: nowrap; }
-.profile > * { gap: 7px; transition: color .22s, --icon-pose .44s ease-in-out; }
+.profile > * { gap: 7px; transition: color .22s, --icon-pose .46s ease-in-out; }
 .profile > *::before {
   content: "";
   flex: none;
   width: var(--icon-size);
   height: var(--icon-size);
-  background: url("assets/contact.webp") no-repeat;
+  background: url("assets/contact.webp?v=d89c685d7e56") no-repeat;
   background-size: 1900% 400%;
   background-position-x: calc(round(nearest, var(--icon-pose, 0), 1) * 100% / 18);
+  filter: drop-shadow(0 1px 1px #263f542b);
   transition: transform .45s var(--spring);
 }
 .profile .location { color: var(--text); }
@@ -351,9 +396,11 @@ main:has(#hobbies:target) { flex: 1; display: grid; align-items: center; padding
 .profile .email::before { background-position-y: calc(100% / 3); }
 .profile .github::before { background-position-y: calc(200% / 3); }
 .profile .twitter::before { background-position-y: 100%; }
-.profile > :is(:hover, :focus-visible) { --icon-pose: 18; }
-.profile > :is(:hover, :focus-visible)::before { transform: translateY(-2px); }
-.profile a:active::before { transform: translateY(1px); }
+@media (prefers-reduced-motion: no-preference) {
+  .profile > :is(:hover, :focus-visible, :active) { --icon-pose: 18; }
+  .profile > :is(:hover, :focus-visible)::before { transform: translateY(-2px) scale(1.13); }
+  .profile a:active::before { transform: translateY(1px) scale(.94); transition-duration: .11s; }
+}
 
 /* Research, projects and experience share a glass surface and type scale. */
 .glass {
@@ -363,9 +410,15 @@ main:has(#hobbies:target) { flex: 1; display: grid; align-items: center; padding
   padding-inline: var(--edge);
   border-radius: 28px;
   border: 1px solid var(--glass);
-  background: linear-gradient(120deg, var(--glass), transparent 165%);
-  box-shadow: 0 9px 40px var(--shade), inset 0 1px 1px var(--rim);
+  background: linear-gradient(121deg, var(--glass), transparent 87%), var(--glass);
+  box-shadow: 0 2px 3px -1px var(--shade), 0 12px 32px -12px var(--depth),
+    inset 0 1px 1px var(--rim), inset 0 -2px 1px var(--refract), inset 0 -4px 7px var(--glass);
 }
+#research .glass, #experience .glass {
+  -webkit-backdrop-filter: blur(14px) saturate(120%);
+  backdrop-filter: blur(14px) saturate(120%);
+}
+#research article, #experience dl > div { position: relative; }
 #research article + article, dl > div + div { border-top: 1px solid var(--hairline); }
 #research article {
   display: grid;
@@ -375,7 +428,30 @@ main:has(#hobbies:target) { flex: 1; display: grid; align-items: center; padding
   padding-block: 24px;
   font-size: 19px;
 }
-#research img { width: 100%; height: auto; transform: translateZ(0); }
+/* The two rows render a stack of etched panes and a path through glass beads.
+   Snap the view, not the transition, so reversing keeps a full image. */
+@property --study-pose { syntax: "<number>"; inherits: false; initial-value: 0; }
+#research .study {
+  width: 100%;
+  aspect-ratio: 124 / 90;
+  background: url("assets/memory.svg") center / contain no-repeat;
+  filter:
+    drop-shadow(0 3px 3px var(--shade))
+    drop-shadow(-1px calc(-.5px - var(--lamp-aim) * .8px) 1px rgb(255 211 154 / calc(.46 * var(--lit, 0))))
+    brightness(calc(1 + .13 * var(--lit, 0)));
+}
+#research .retrieval { background-image: url("assets/retrieval.svg"); }
+@supports (width: round(nearest, 1px, 1px)) {
+  #research .study {
+    background: url("assets/studies.webp?v=20f33d0f3748") no-repeat 0 0 / 2000% 200%;
+    background-position-x: calc(round(nearest, var(--study-pose, 0), 1) * 100% / 19);
+  }
+  #research .retrieval { background-position-y: 100%; }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    #research .study { transition: --study-pose .52s ease-in-out; }
+    #research article:hover .study { --study-pose: 19; transition-duration: .74s; }
+  }
+}
 #research h3 {
   margin: 0 0 6px;
   font-size: inherit;
@@ -386,7 +462,8 @@ main:has(#hobbies:target) { flex: 1; display: grid; align-items: center; padding
 }
 #research p { font-size: 16px; line-height: 1.55; text-wrap: balance; }
 
-/* The face, rim and cast shadow share a single damped motion. */
+/* Keep the type parallel to the screen. Shift the rear plane, highlight
+   and shadow to give depth without tilting the screenshots. */
 @property --card-x { syntax: "<number>"; inherits: true; initial-value: 0; }
 @property --card-y { syntax: "<number>"; inherits: true; initial-value: 0; }
 @property --lift { syntax: "<number>"; inherits: true; initial-value: 0; }
@@ -403,7 +480,7 @@ main:has(#hobbies:target) { flex: 1; display: grid; align-items: center; padding
   position: relative;
   display: grid;
   min-width: 0;
-  perspective: 1050px;
+  isolation: isolate;
 }
 /* Keep both real links on the stationary slot while the glass moves beneath. */
 .project-source, .preview {
@@ -429,7 +506,7 @@ main:has(#hobbies:target) { flex: 1; display: grid; align-items: center; padding
   --lift: 0;
   --light-x: calc(var(--card-x) + var(--sheen, 0) * 1.3);
   --glow: #fff;
-  --edge-blue: #7fa4d660;
+  --edge-blue: #73959955;
   pointer-events: none;
   position: relative;
   min-width: 0;
@@ -440,7 +517,7 @@ main:has(#hobbies:target) { flex: 1; display: grid; align-items: center; padding
     var(--warm-face),
     radial-gradient(ellipse 73% 65% at calc(37% + var(--light-x) * 58%) calc(12% + var(--card-y) * 75%),
       color-mix(in srgb, var(--glow) calc(22% + var(--lift) * 36%), transparent), transparent),
-    linear-gradient(130deg, var(--glass), transparent 145%);
+    linear-gradient(130deg, var(--glass), transparent 145%), var(--glass);
   box-shadow:
     inset 0 1px 1px var(--rim),
     inset 2px 1px 5px var(--spill),
@@ -448,14 +525,14 @@ main:has(#hobbies:target) { flex: 1; display: grid; align-items: center; padding
     inset calc(var(--light-x) * -2px) calc(var(--card-y) * -2px) 2px var(--rim),
     inset 0 0 10px var(--tint);
   transform-style: preserve-3d;
-  transform: translateY(calc(-8px * var(--lift))) rotateX(calc(7deg * var(--card-y))) rotateY(calc(-8deg * var(--card-x)));
+  transform: translateY(calc(-5px * var(--lift)));
   transition: --card-x .58s var(--spring), --card-y .58s var(--spring), --lift .54s var(--spring);
 }
 [data-theme="dark"] .project {
-  --glow: #a6d1ff40;
-  --edge-blue: #526e9a88;
+  --glow: #b3d6db45;
+  --edge-blue: #6e969c65;
 }
-/* A recessed rear face exposes a blue glass edge as the card turns. */
+/* The moving rear face exposes a narrow strip of tinted glass. */
 .project::before, .project::after {
   content: "";
   position: absolute;
@@ -464,18 +541,19 @@ main:has(#hobbies:target) { flex: 1; display: grid; align-items: center; padding
   pointer-events: none;
 }
 .project::before {
-  transform: translate3d(0, 3px, -7px);
+  transform: translate3d(calc(-2px * var(--card-x)), calc(1px - 2px * var(--card-y)), -7px);
   background: linear-gradient(150deg, var(--tint), transparent 42%, var(--tint));
   box-shadow:
-    inset 0 -2px 1px var(--edge-blue), inset 0 0 0 1px var(--rim),
-    0 3px 6px var(--shade),
-    calc(var(--light-x) * -10px) calc(9px + var(--lift) * 15px - var(--card-y) * 8px)
-      calc(25px + var(--lift) * 12px) -7px var(--depth);
+    inset 0 -2px 1px var(--edge-blue),
+    0 2px 6px var(--shade),
+    calc(var(--light-x) * -9px + var(--lit, 0) * 8px)
+      calc(9px + var(--lift) * 12px - var(--card-y) * 8px + var(--lamp-aim) * 3px)
+      calc(24px + var(--lift) * 12px) -7px var(--depth);
 }
 .project::after {
   padding: 1.5px;
   background:
-    var(--warm-rim),
+    var(--reflection), var(--warm-rim),
     radial-gradient(ellipse 51% 70% at calc(50% + var(--light-x) * 50%) calc(50% + var(--card-y) * 50%),
       white, transparent),
     linear-gradient(135deg, var(--rim), transparent 34%, var(--edge-blue) 70%, var(--rim));
@@ -492,7 +570,17 @@ main:has(#hobbies:target) { flex: 1; display: grid; align-items: center; padding
 .thumbnail {
   position: relative;
   background: var(--tint);
-  box-shadow: 0 1px 0 var(--rim), 0 -1px 2px var(--edge-blue), 0 2px 7px var(--shade);
+  box-shadow: 0 1px 1px var(--rim), 0 -1px 2px var(--edge-blue), 0 2px 7px var(--shade);
+}
+.thumbnail::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  background: linear-gradient(118deg, transparent 33%, #fff2, transparent 55%)
+    calc(50% - var(--card-x) * 42%) center / 210% 100%;
+  opacity: var(--lift);
 }
 .thumbnail img:first-child {
   position: absolute;
@@ -529,6 +617,7 @@ main:has(#hobbies:target) { flex: 1; display: grid; align-items: center; padding
 .project-slot:has(.project-source:hover) h3 { color: var(--link); }
 .project-slot:has(.project-source:hover) .arrow { transform: translate(2px, -2px); }
 .project .arrow { margin-left: auto; width: 18px; height: 18px; flex: none; }
+.project-slot:has(:focus-visible) .project { --lift: .5; }
 .project p { margin-inline: 8px; font-size: 15px; line-height: 1.55; }
 .project-slot.pressed .project {
   --lift: -.28;
@@ -562,8 +651,8 @@ body:has(#gallery[open]) { overflow: hidden; }
   padding: 0 12px 12px;
   color: var(--ink);
   border: 1px solid var(--rim);
-  background: var(--warm-face), linear-gradient(130deg, var(--glass), transparent), color-mix(in srgb, var(--paper) 97%, transparent);
-  box-shadow: 0 28px 90px #0615314d, inset 0 1px 1px var(--rim);
+  background: var(--warm-face), linear-gradient(130deg, var(--glass), transparent), color-mix(in srgb, var(--paper) 84%, transparent);
+  box-shadow: 0 28px 90px #0615314d, inset 0 1px 1px var(--rim), inset 0 -3px 4px var(--refract);
   border-radius: 26px;
 }
 #gallery::backdrop {
@@ -596,12 +685,12 @@ body:has(#gallery[open]) { overflow: hidden; }
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  box-shadow: inset 0 1px 1px var(--rim), 0 2px 6px var(--shade);
-  background: var(--glass);
+  box-shadow: inset 0 1px 1px var(--rim), inset 0 -1px 2px var(--refract), 0 2px 6px var(--shade);
+  background: linear-gradient(155deg, var(--glass), transparent), var(--glass);
   transition: background .24s, scale .3s var(--spring);
 }
 .gallery-controls button:last-child { margin-left: 6px; }
-.gallery-controls button:hover { background: var(--tint); color: var(--link); }
+.gallery-controls button:hover { background-color: var(--tint); color: var(--link); scale: 1.06; }
 .gallery-controls button:active { scale: .88; }
 
 dl { margin: 0; }
@@ -706,7 +795,7 @@ dd small { grid-area: 1 / 2; font-size: 14px; font-variant-numeric: tabular-nums
   #research article > div { display: contents; }
   #research h3 { margin-bottom: 0; }
   #research p { grid-column: 1 / -1; }
-  #research img { width: 62px; margin-left: -6px; }
+  #research .study { width: 62px; margin-left: -6px; }
 }
 @media (max-width: 430px) {
   :root { --frame: calc(100% - 24px); --control: 36px; }
@@ -849,6 +938,7 @@ h2:lang(zh) { font-size: clamp(42px, 4.6vw, 64px); line-height: 1.22; letter-spa
   #preferences { --control-size: 33px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  #projects, .project { animation: none; }
-  .project, .arrow { transition: none; }
+  #projects, .project, section > * { animation: none; }
+  .project, .arrow, .lens, .gallery-controls button, #gallery, #gallery::backdrop { transition: none; }
+  .project-slot .project, nav.pressed .lens, .gallery-controls button { transform: none; scale: 1; }
 }

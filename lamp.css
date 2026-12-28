@@ -13,7 +13,7 @@ body::before, .lighting, .lighting::before, .lighting::after {
 }
 body::before {
   z-index: -2;
-  background: url("assets/grain.png"), url("assets/dusk.png") center / 100% 100% no-repeat, #0e1521;
+  background: url("assets/grain.png?v=f6d54221c8b4"), url("assets/dusk.png?v=5dbb9b875793") center / 100% 100% no-repeat, #18242d;
   opacity: var(--lamp-power);
 }
 
@@ -21,11 +21,27 @@ body::before {
 .lighting {
   --size: min(17vw, 225px, max(46px, 66svh - 374px));
   --top: calc(86px - var(--size) * .12);
-  --source: calc(var(--size) * .61) calc(var(--top) + var(--size) * .48);
-  z-index: -1;
+  --bulb-x: calc(var(--size) * (.566 - .011 * var(--lamp-aim) - .016 * var(--lamp-aim) * var(--lamp-aim)));
+  --bulb-y: calc(var(--top) + var(--size) * (.445 + .012 * var(--lamp-aim)));
+  --source: var(--bulb-x) var(--bulb-y);
   overflow: clip;
   user-select: none;
 }
+.lighting::before, .lighting::after, .desk-lamp { z-index: -1; }
+.lamp-handle {
+  position: absolute;
+  left: calc(.25 * var(--size));
+  top: calc(var(--top) + .12 * var(--size));
+  width: calc(.66 * var(--size));
+  aspect-ratio: 1;
+  z-index: 2;
+  cursor: grab;
+  touch-action: none;
+  pointer-events: auto;
+  border-radius: 50%;
+}
+.lamp-handle:active { cursor: grabbing; }
+@media (prefers-reduced-motion: reduce) { .lamp-handle { display: none; } }
 .desk-lamp {
   position: absolute;
   width: var(--size);
@@ -38,7 +54,7 @@ body::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: url("assets/lamp.webp") no-repeat;
+  background: url("assets/lamp.webp?v=32156711fb39") no-repeat;
   background-size: 900% 1000%;
   background-position: var(--col, 50%) calc(var(--row, 2) * 100% / 9);
 }
@@ -48,16 +64,16 @@ body::before {
 }
 .lighting::before {
   background:
-    radial-gradient(circle at var(--source), #ffbc612b, transparent min(46vw, 470px)),
+    radial-gradient(circle at var(--source), #ffbc6122, transparent min(46vw, 470px)),
     conic-gradient(from calc(56deg + var(--lamp-aim) * 11deg) at var(--source),
-      transparent, #ffbb6608 26deg, #ffd59429 53deg, #fff0bd35 64deg,
+      transparent, #ffbb6608 26deg, #ffd59424 53deg, #ffebbd29 64deg,
       #ffd59426 76deg, #ffba6109 102deg, transparent 130deg);
   mask-image: radial-gradient(ellipse 84vw 109svh at var(--source), #000 2%, #0007 42%, transparent 99%);
   opacity: var(--lamp-power);
 }
 .lighting::after {
-  background: radial-gradient(circle at var(--source), #fffbdac4, #ffcb754a calc(var(--size)*.22),
-    #ffaf5426 calc(var(--size)*.41), transparent calc(var(--size)*.83));
+  background: radial-gradient(circle at var(--source), #ffefb42e, #ffd0864a calc(var(--size)*.21),
+    #ffb76523 calc(var(--size)*.42), transparent calc(var(--size)*.86));
   opacity: var(--lamp-power);
 }
 @media (min-width: 1450px) {
@@ -68,16 +84,26 @@ body::before {
     --size: min(26vw, 121px, max(43px, 66svh - 444px), max(43px, 65svh - 40vw - 191px));
     --top: calc(62px - var(--size) * .12);
   }
-  main:has(#experience:target) {
-    padding-top: max(41px, 50svh - 325px);
+}
+/* Reflow the two short, variable-height sections around their own centre.
+   The head has to clear the first line even in a short portrait window. */
+main:has(:is(#research, #experience):target) {
+  flex: 1;
+  display: grid;
+  align-items: center;
+  padding-block: clamp(46px, 66svh - 374px, 196px) clamp(46px, 23svh, 220px);
+}
+@media (max-width: 680px) {
+  main:has(:is(#research, #experience):target) {
+    padding-block: clamp(44px, 66svh - 444px, 114px) clamp(32px, 13svh, 122px);
   }
-  main:has(#research:target) { padding-top: max(41px, 50svh - 280px); }
 }
 @media (min-width: 560px) and (max-width: 680px) and (max-height: 520px) {
   .lighting { --size: 44px; --top: 15px; }
   .signature { translate: 34px 0; }
-  main:has(#research:target) { padding-top: 24px; }
-  main:has(#experience:target) { padding-top: 16px; }
+}
+@media (max-height: 520px) {
+  main:has(:is(#research, #experience):target) { padding-block: 22px; }
 }
 @media (min-width: 681px) and (max-height: 520px) {
   .lighting { --size: min(61px, (100vw - var(--frame)) / 2 - 5px); --top: 32px; }
@@ -116,9 +142,9 @@ body::before {
 /* The side facing the lamp picks up a warm reflection. The narrow, bright
    part follows the polished bevel, leaving text and screenshots clear. */
 .glass, .lens, #gallery, .gallery-controls button {
-  --flash: rgb(255 231 179 / calc(.97 * var(--lit, 0)));
-  --spill: rgb(255 188 109 / calc(.21 * var(--lit, 0)));
-  --warm-rim: radial-gradient(ellipse 39% 86% at var(--glint, 22%) 0%, var(--flash), transparent);
+  --flash: color-mix(in srgb, #fff2d3 calc(100% * var(--lit, 0)), #edfaffab);
+  --spill: rgb(255 188 109 / calc(.12 * var(--lit, 0)));
+  --warm-rim: radial-gradient(ellipse 32% 78% at var(--glint, 22%) 0%, var(--flash), transparent);
   --warm-face: radial-gradient(ellipse 64% 105% at var(--glint, 22%) -25%, var(--spill), transparent);
 }
 .glass:not(.project) { position: relative; }
@@ -142,11 +168,39 @@ body::before {
   mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   mask-composite: exclude;
 }
+
+/* One travelling reflection is sampled in each pane's local coordinates.
+   Only the polished rim catches it, including the adjoining card's lip. */
+@property --shine { syntax: "<number>"; inherits: false; initial-value: 0; }
+#projects .glass::after {
+  --shine: var(--catch, 0);
+  --reflection: radial-gradient(146px circle at var(--ray-x, 50%) var(--ray-y, 50%),
+    rgb(255 255 252 / var(--shine)), rgb(209 242 241 / calc(var(--shine) * .76)) 46%, transparent);
+  transition: --shine .28s;
+}
 .gallery-controls button { position: relative; }
 .gallery-controls button::before { --warm-face: radial-gradient(ellipse at var(--glint, 20%) 0%, var(--spill), transparent 67%); }
-.profile > *, #research article {
-  --caustic: drop-shadow(-.6px calc(-.65px - .55px * var(--lamp-aim)) 1.5px rgb(255 204 127 / var(--lit, 0)))
-    sepia(calc(.35 * var(--lit, 0))) brightness(calc(1 + .24 * var(--lit, 0)));
+/* A bright point runs along the near lip. The opposite edge receives
+   a softer, slightly cooler reflection from inside the sheet. */
+@property --spot-x { syntax: "<percentage>"; inherits: true; initial-value: 32%; }
+@property --spot-y { syntax: "<percentage>"; inherits: true; initial-value: 12%; }
+:is(#research, #experience) .glass {
+  transition: --spot-x .21s ease-out, --spot-y .21s ease-out;
 }
-[data-theme="dark"] .profile > *::before, [data-theme="dark"] #research img { filter: var(--caustic); }
+:is(#research, #experience) .glass::before {
+  background: var(--warm-face),
+    radial-gradient(ellipse 32% 92% at var(--spot-x) var(--spot-y), var(--tint), transparent 85%),
+    linear-gradient(163deg, var(--tint), transparent 47%);
+  box-shadow: inset 0 -3px 6px var(--glass), inset 0 1px 3px var(--rim);
+}
+:is(#research, #experience) .glass::after {
+  background: var(--warm-rim),
+    radial-gradient(ellipse 21% 80% at var(--spot-x) var(--spot-y), #fff, transparent),
+    radial-gradient(ellipse 25% 47% at calc(100% - var(--spot-x)) 100%, var(--rim), transparent),
+    linear-gradient(125deg, var(--rim), transparent 34%, var(--tint) 66%, var(--glaze));
+}
+[data-theme="dark"] .profile > *::before {
+  filter: drop-shadow(-.5px -.5px 1px rgb(255 209 153 / calc(.4 * var(--lit, 0))))
+    drop-shadow(0 1px 1px #0004) brightness(calc(1 + .1 * var(--lit, 0)));
+}
 [data-theme="dark"] .feather:not(.live) .quill { filter: sepia(calc(.24 * var(--lamp-power))) brightness(1.15); }

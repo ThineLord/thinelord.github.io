@@ -113,7 +113,10 @@ function makeSignature(paper) {
       const ease = t*t*(3-2*t);
       const x = a.x + (b.x-a.x)*ease;
       const y = a.y + (b.y-a.y)*ease;
-      return {x:left+x*scale, y:top+y*scale - .035*Math.sin(t*Math.PI)};
+      return {
+        x:left+x*scale, y:top+y*scale - .035*Math.sin(t*Math.PI),
+        pressure:(b.start || time > elapsed) ? 0 : a.p
+      };
     }
   };
 }

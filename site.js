@@ -115,7 +115,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // old white video frame from flashing through the night blend, or vice versa.
   let playing;
   function updateScenes() {
-    if (selected().hash !== '#hobbies' || document.hidden) {
+    if (selected().hash !== '#hobbies' || document.hidden || reducedMotion.matches) {
       playing?.pause();
       return;
     }
@@ -130,6 +130,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   document.addEventListener('visibilitychange', updateScenes);
+  reducedMotion.addEventListener('change', updateScenes);
 
   function showSection(move) {
     resolveSection();
@@ -143,16 +144,19 @@ document.addEventListener('DOMContentLoaded', () => {
     updateScenes();
   }
 
+  // Touch has no persistent hover. Play one turn after release, skipping scroll gestures.
+  let studyTurn;
+  for (const icon of document.querySelectorAll('#research .study')) {
+    icon.addEventListener('pointerup', event => {
+      if (!event.isPrimary || event.pointerType === 'mouse' || reducedMotion.matches) return;
+      studyTurn?.cancel();
+      studyTurn = icon.animate({ '--study-pose': [0, 19, 0], easing: 'ease-in-out' }, 1150);
+    });
+  }
+  reducedMotion.addEventListener('change', () => studyTurn?.cancel());
+
   // Measure the stationary slot, never the tilted surface under the pointer.
   const axis = fraction => Math.min(1, Math.max(-1, 2 * fraction - 1)).toFixed(3);
-  function turnGlass(event) {
-    const box = hobbies.getBoundingClientRect();
-    hobbies.style.setProperty('--turn', axis((event.clientX - box.left) / box.width));
-  }
-  hobbies.addEventListener('pointermove', turnGlass);
-  hobbies.addEventListener('pointerdown', turnGlass);
-  hobbies.addEventListener('pointerleave', () => hobbies.style.removeProperty('--turn'));
-
   function aimCard(event) {
     if (!event.isPrimary) return;
     const slot = event.currentTarget;
@@ -257,10 +261,10 @@ document.addEventListener('DOMContentLoaded', () => {
     try { localStorage.setItem('thinelord.' + name, value); } catch {}
     applyPreferences();
   }
-  import('./preferences.js?v=bd6f36dff687').then(({mountPreferences}) => {
+  import('./preferences.js?v=f1c3a23ead11').then(({mountPreferences}) => {
     controls = mountPreferences(document.querySelector('#preferences'), {
-      globeURL: 'assets/globe.webp?v=6ccdea6ff9a7',
-      switchURL: 'assets/switch.webp?v=817e716f29ce',
+      globeURL: 'assets/globe.webp?v=dae95e640e4a',
+      switchURL: 'assets/switch.webp?v=418059e6cab7',
       onLanguage: value => choose('language', value),
       onTheme: value => choose('theme', value)
     });

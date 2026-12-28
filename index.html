@@ -7,17 +7,18 @@
   <meta name="description" content="Hanzhi You is an MPhil student in Computer Science and Engineering at HKUST studying long-term memory, retrieval and privacy in AI agents.">
   <link rel="icon" href="assets/monogram.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="modulepreload" href="preferences.js?v=bd6f36dff687">
-  <link rel="preload" href="assets/globe.webp?v=6ccdea6ff9a7" as="image">
-  <link rel="preload" href="assets/switch.webp?v=817e716f29ce" as="image">
-  <link rel="stylesheet" href="style.css?v=ceadd8e07dff">
-  <link rel="stylesheet" href="lamp.css?v=d1bf5e46736b">
-  <link rel="stylesheet" href="monitors.css?v=b8466424af02">
-  <script src="site.js?v=71f6440c4ad3"></script>
-  <script src="monitors.js?v=e12c596acaab" defer></script>
-  <script src="lamp.js?v=d58e79553690" defer></script>
-  <script src="ink.js" defer></script>
-  <script src="feather.js" defer></script>
+  <link rel="modulepreload" href="preferences.js?v=f1c3a23ead11">
+  <link rel="preload" href="assets/globe.webp?v=dae95e640e4a" as="image">
+  <link rel="preload" href="assets/switch.webp?v=418059e6cab7" as="image">
+  <link rel="stylesheet" href="style.css?v=e7779e4f5885">
+  <link rel="stylesheet" href="lamp.css?v=e31de7c762b7">
+  <link rel="stylesheet" href="monitors.css?v=6797e6b6d0d6">
+  <script src="site.js?v=f64a341222f6"></script>
+  <script src="monitors.js?v=fecf65e1915f" defer></script>
+  <script src="lamp.js?v=77b725394cb5" defer></script>
+  <script src="hobbies.js?v=8d8b30008342" defer></script>
+  <script src="ink.js?v=482170098fe2" defer></script>
+  <script src="feather.js?v=354ec6b16a7b" defer></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -28,8 +29,9 @@
       <path d="M14 4h6v6m0-6-6.5 6.5M10 20H4v-6m0 6 6.5-6.5"/>
     </symbol>
   </svg>
-  <div class="lighting" aria-hidden="true">
-    <div class="desk-lamp"></div>
+  <div class="lighting">
+    <div class="desk-lamp" aria-hidden="true"></div>
+    <button class="lamp-handle" type="button" aria-label="Tilt the lamp" data-zh-label="拨动台灯"></button>
   </div>
   <div class="page">
     <header>
@@ -67,14 +69,14 @@
         <h2 id="research-title" data-zh="研究">Research</h2>
         <div class="glass">
           <article>
-            <img src="assets/memory.svg" width="124" height="90" alt="">
+            <span class="study memory" aria-hidden="true"></span>
             <div>
               <h3 data-zh="如何评估 AI 智能体的隐私风险？">What’s Behind Privacy Evaluation in AI Agents?</h3>
               <p data-zh="云端模型能从智能体共享的记忆中推断出什么？">What can a cloud model infer from the memories an AI agent shares?</p>
             </div>
           </article>
           <article>
-            <img src="assets/retrieval.svg" width="124" height="90" alt="">
+            <span class="study retrieval" aria-hidden="true"></span>
             <div>
               <h3 data-zh="智能体的代码检索">Code retrieval for AI agents</h3>
               <p data-zh="编程智能体如何找到需要修改的代码？">How do coding agents find the right place to make a change?</p>
@@ -96,9 +98,16 @@
               </div>
               <div class="artifact" aria-hidden="true">
                 <div class="watch">
+                  <i class="caseback"></i>
                   <i class="crown"></i>
                   <div class="dial">
                     <i class="engraving"></i>
+                    <svg class="chapter" viewBox="-50 -50 100 100">
+                      <circle r="43" pathLength="60" stroke-dasharray=".23 .77" stroke-width="3"/>
+                      <circle r="40" pathLength="12" stroke-dasharray=".16 .84" stroke-width="8"/>
+                      <circle r="40" pathLength="12" stroke-dasharray=".06 .94" stroke-width="6"/>
+                      <path d="M-2-48 0-45 2-48Z"/>
+                    </svg>
                     <span class="date"></span>
                     <i class="hand hour"></i><i class="hand minute"></i><i class="hand second"></i>
                   </div>
@@ -114,7 +123,7 @@
                 <p id="models-summary" data-zh="了解最新发布的 AI 模型，&#10;比较模型规格和价格。">Compare the specs and prices of new AI models.</p>
                 <span class="portal-action" id="models-action"><span data-zh="浏览模型">Explore models</span><svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></span>
               </div>
-              <div class="artifact" aria-hidden="true"><div class="knot"></div></div>
+              <div class="artifact" aria-hidden="true"><div class="knot"><i></i></div></div>
             </div>
           </a>
         </div>
@@ -187,15 +196,17 @@
       </section>
 
       <section id="hobbies" aria-label="Hobbies" data-zh-label="爱好">
-        <div class="hobbies" role="img" aria-label="Glass models of skis, a tennis ball, a xiangqi piece, the ace of spades for Texas Hold’em and a red dragon mahjong tile with a pink back." data-zh-label="玻璃质感的滑雪板、网球、象棋、黑桃 A 和粉色背面的红中麻将牌。">
-          <div class="back"><span class="skis"></span></div>
-          <div class="games">
-            <video src="assets/hobbies.mp4" poster="assets/hobbies.webp" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback></video>
-            <video src="assets/hobbies-dark.mp4" poster="assets/hobbies-dark.webp" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback></video>
-          </div>
+        <button class="hobbies" type="button" aria-keyshortcuts="ArrowLeft ArrowRight"
+                aria-label="Turn the glass models of skis, a tennis ball, a xiangqi piece, the ace of spades for Texas Hold’em and a pink-backed red dragon mahjong tile."
+                data-zh-label="转动滑雪板、网球、象棋、黑桃 A 和粉背红中麻将牌的玻璃模型。">
+          <span class="back"><span class="skis"></span></span>
+          <span class="games">
+            <video src="assets/hobbies.mp4?v=9605aba4bcaf" poster="assets/hobbies.webp?v=49645bbff838" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback></video>
+            <video src="assets/hobbies-dark.mp4?v=612d0a9e795e" poster="assets/hobbies-dark.webp?v=e957e148d0d0" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback></video>
+          </span>
           <span class="ace"></span>
           <span class="mahjong"></span>
-        </div>
+        </button>
       </section>
     </main>
   </div>
