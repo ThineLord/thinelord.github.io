@@ -388,18 +388,22 @@ main:has(#hobbies:target) { flex: 1; display: grid; align-items: center; padding
 }
 #research p { font-size: 16px; line-height: 1.55; text-wrap: balance; }
 
-/* A live project has one destination, separate from the screenshot gallery. */
+/* Live sites use native links, separate from the screenshot gallery. */
 main:has(#projects:target) { padding-bottom: 24px; }
+.project-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(14px, 1.8vw, 24px);
+  margin-bottom: clamp(14px, 1.8vw, 24px);
+}
 .project-link {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  gap: clamp(12px, 1.6vw, 22px);
-  margin-bottom: clamp(14px, 1.8vw, 24px);
-  padding-block: clamp(10px, 5svh - 26px, 15px);
-  padding-inline: 20px var(--edge);
+  gap: clamp(10px, 1.2vw, 16px);
+  padding: clamp(10px, 5svh - 26px, 16px) clamp(13px, 1.4vw, 20px);
 }
-.project-link img { width: clamp(54px, min(6vw, 20svh - 90px), 72px); height: auto; }
+.project-link img { width: clamp(44px, 5vw, 64px); height: auto; }
 .project-link h3 {
   margin: 0 0 4px;
   font-size: clamp(17px, 1.55vw, 20px);
@@ -412,7 +416,7 @@ main:has(#projects:target) { padding-bottom: 24px; }
   display: flex;
   align-items: center;
   gap: 7px;
-  padding: 9px 16px;
+  padding: 9px 13px;
   font-size: 14px;
   font-weight: 535;
   border-radius: 999px;
@@ -424,6 +428,10 @@ main:has(#projects:target) { padding-bottom: 24px; }
 .project-link:is(:hover, :focus-visible) span { background: var(--link); color: var(--paper); }
 @media (min-width: 901px) {
   #projects h2 { margin-bottom: clamp(14px, 8svh - 44px, .34em); }
+}
+@media (max-width: 1000px) {
+  .project-link span { padding: 8px; font-size: 0; gap: 0; }
+  .project-link .arrow { width: 18px; height: 18px; }
 }
 
 /* The face, rim and cast shadow share a single damped motion. */
@@ -668,7 +676,7 @@ dd small { grid-area: 1 / 2; font-size: 14px; font-variant-numeric: tabular-nums
 @media (max-width: 900px) {
   :root { --frame: 89%; --control: 45px; }
   .glass { --edge: 21px; --space: 16px; --figure: 90px; }
-  .project-link { padding: 13px 17px; }
+  .project-link { padding: 13px; }
   .project-link p { font-size: 14px; }
   .project h3 { font-size: min(2.13vw, 17px); margin: 14px 4px 6px; }
   .project .arrow { width: 15px; }
@@ -702,12 +710,9 @@ dd small { grid-area: 1 / 2; font-size: 14px; font-variant-numeric: tabular-nums
   .glass { --edge: 17px; --figure: 63px; --space: 12px; border-radius: 21px; }
   #research article { font-size: 17px; padding-block: 20px; }
   #research p { font-size: 14px; }
-  .project-link { gap: 10px; padding: 13px; }
   .project-link img { width: clamp(40px, 12vw, 54px); }
   .project-link h3 { font-size: clamp(15px, 4.3vw, 18px); }
   .project-link p { font-size: clamp(13px, 3.6vw, 15px); line-height: 1.45; }
-  .project-link span { padding: 8px; font-size: 0; gap: 0; }
-  .project-link .arrow { width: 18px; height: 18px; }
   .thumbnail svg { width: 25px; height: 25px; padding: 5px; bottom: 5px; right: 5px; }
   #gallery {
     --image-width: min(100vw - 34px, (100svh - 105px) * 1.44);
@@ -729,8 +734,7 @@ dd small { grid-area: 1 / 2; font-size: 14px; font-variant-numeric: tabular-nums
   dd small { grid-area: auto; }
 }
 @media (max-width: 680px) and (min-height: 521px), (max-width: 559px) {
-  main:has(#projects:target) { padding-block: max(22px, 50svh - 135px - 30vw) 24px; }
-  .project-grid { grid-template-columns: 1fr; }
+  .project-links, .project-grid { grid-template-columns: 1fr; }
   .project-slot { --pad: 11px; --pad-right: 15px; --thumb: .36; }
   .project {
     display: grid;
@@ -805,8 +809,9 @@ dd small { grid-area: 1 / 2; font-size: 14px; font-variant-numeric: tabular-nums
   .bio { margin-top: 12px; }
   .profile { margin-top: 14px; }
   #projects h2 { margin-bottom: 12px; }
-  .project-link { padding-block: 9px; margin-bottom: 11px; }
-  .project-grid { gap: 11px; }
+  .project-link { padding-block: 9px; }
+  .project-links { margin-bottom: 11px; }
+  .project-links, .project-grid { gap: 11px; }
   .project-slot { --pad: 9px; --pad-right: 9px; }
   .project { column-gap: 11px; }
 }
@@ -829,10 +834,11 @@ dd small { grid-area: 1 / 2; font-size: 14px; font-variant-numeric: tabular-nums
   main:has(#projects:target) { padding-block: 12px; }
   #projects:target { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 12px 20px; }
   #projects h2 { font-size: clamp(32px, 10svh, 42px); margin-bottom: 0; }
-  .project-link { padding: 8px 14px; margin: 0; gap: 10px; }
-  .project-link img { width: 42px; }
+  .project-links { gap: 10px; margin-bottom: 0; }
+  .project-link { padding: 8px 10px; gap: 8px; }
+  .project-link img { width: min(5vw, 36px); }
   .project-link h3 { font-size: 15px; margin: 0; }
-  .project-link p { font-size: 13px; }
+  .project-link p { display: none; }
   .project-grid { grid-column: 1 / -1; }
   .project-slot { --pad: 8px; }
   .project { padding: var(--pad) var(--pad) 12px; }

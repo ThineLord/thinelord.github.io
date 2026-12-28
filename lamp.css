@@ -72,7 +72,7 @@ body::before {
     padding-top: max(41px, 50svh - 325px);
   }
   main:has(#research:target) { padding-top: max(41px, 50svh - 280px); }
-  main:has(#projects:target) { padding-top: max(42px, 50svh - 135px - 30vw); }
+  main:has(#projects:target) { padding-top: max(42px, 50svh - 190px - 30vw); }
 }
 @media (min-width: 560px) and (max-width: 680px) and (max-height: 520px) {
   .lighting { --size: 44px; --top: 15px; }
