@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72" fill="none">
+  <defs>
+    <linearGradient id="edge" x2=".9" y2=".45">
+      <stop stop-color="#4973be"/><stop offset=".12" stop-color="#e8f7ff"/>
+      <stop offset=".56" stop-color="#73a4ee"/><stop offset=".9" stop-color="#e4f8ff"/><stop offset="1" stop-color="#4571c2"/>
+    </linearGradient>
+    <linearGradient id="face" x2=".52" y2="1">
+      <stop stop-color="#effaff"/><stop offset=".62" stop-color="#d5eaff"/><stop offset="1" stop-color="#95bbfa"/>
+    </linearGradient>
+    <linearGradient id="blue" x2=".94" y2=".33">
+      <stop stop-color="#3464d8"/><stop offset=".45" stop-color="#78b7ff"/><stop offset="1" stop-color="#3f72e6"/>
+    </linearGradient>
+    <g id="ring">
+      <circle cy="19" r="3.7" fill="#1c438b"/>
+      <rect x="-2.5" y="6" width="5" height="14" rx="2.5" fill="url(#edge)" stroke="#4773b4" stroke-width=".8"/>
+    </g>
+  </defs>
+  <g transform="rotate(-8 36 36)">
+    <rect x="6" y="15" width="60" height="51" rx="12" fill="url(#edge)" stroke="#4576cf"/>
+    <rect x="6" y="12" width="60" height="51" rx="12" fill="url(#face)" stroke="#7199e4"/>
+    <path d="M6 27v-3q0-12 12-12h36q12 0 12 12v3Z" fill="url(#blue)"/>
+    <rect x="7" y="13" width="58" height="49" rx="11" stroke="white" stroke-opacity=".75"/>
+    <use href="#ring" x="21"/><use href="#ring" x="51"/>
+    <path d="M18 35h36M18 45h36M18 55h24" stroke="#587ac0" stroke-linecap="round" stroke-width="5" stroke-dasharray=".1 11.9"/>
+    <circle cx="42" cy="45" r="6.5" fill="#2f65de" stroke="white"/>
+    <path d="m39 45 2 2 4-4" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>
